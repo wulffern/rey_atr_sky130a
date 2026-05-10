@@ -56,16 +56,14 @@ def expand_row(row, c, target_c):
     n_active = c - 2
     expanded = row[:9] + row[9] * n_active + row[9:]
 
-    pad = target_c - c
-    if pad > 0:
-        pad_left = pad // 2
-        pad_right = pad - pad_left
-        right_pos = 15 + n_active
-        expanded = (
-            expanded[:right_pos]
-            + expanded[right_pos] * pad_right
-            + expanded[right_pos:]
-        )
+    # All padding goes on the left so the drain marker (originally at
+    # col 11 in M2 row 9) lands at the same column across every contact
+    # count: col 11 + n_active + pad_left = 11 + (c-2) + (target_c-c) =
+    # 9 + target_c. The right tap drifts left with smaller variants
+    # but stays at the cell's right edge because the pad is inserted
+    # before col 3 of the device, after the left tap.
+    pad_left = target_c - c
+    if pad_left > 0:
         expanded = expanded[:3] + expanded[3] * pad_left + expanded[3:]
     return expanded
 
