@@ -6,7 +6,7 @@
 	},
 	"include" : [
 		"transistors.json",
-		"alltran.json"
+		"transistors_uniform.json"
 
 	],
     "cells" : []
