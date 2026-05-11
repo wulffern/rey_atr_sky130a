@@ -5452,6 +5452,15 @@
         "x6 B PCH_4CTOP",
         "x7 B PCH_6CTOP",
         "x8 B PCH_8CTOP",
+        "x9 P9 N9 B RPPO1_TOP",
+        "x10 P10 N10 B RPPO2_TOP",
+        "x11 P11 N11 B RPPO4_TOP",
+        "x12 P12 N12 B RPPO8_TOP",
+        "x13 P13 N13 B RPPO16_TOP",
+        "x14 P14 N14 B RPPO_P2_TOP",
+        "x15 P15 N15 B RPPO_P4_TOP",
+        "x16 P16 N16 B RPPO_P8_TOP",
+        "x17 P17 N17 B RPPO_P16_TOP",
         ".ends"
       ]
     }

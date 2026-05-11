@@ -142,22 +142,47 @@ PMOS_BOUNDARY_YOFFSET = 10  # vertical-grid units; gap at NMOS->PMOS seam to cle
 
 # --- Resistor generation -------------------------------------------------
 #
-# Unit-based GdsPatternHighResistor cells. Each variant is a fresh cell
-# built around a fixed unit stripe (constant L and W) so R_unit is the
-# same everywhere. Cell width = 4*N + 1 columns; stripe at col 2 + 4i for
-# each of N units. Series variants put both ports at the top with
-# zig-zag M1 trunks; parallel variants use full top trunk (N port) and
-# full bottom trunk (P port).
+# Unit-based GdsPatternHighResistor cells in the RPPO family. Each
+# variant is built around a fixed unit stripe (constant L and W) so
+# R_unit is the same everywhere. Uniform poly spacing: every DMYPO and
+# POR stripe is at the same 4-col pitch.
+#
+# Layout (cols 0-indexed) for an N-unit cell:
+#   0..2    : PTAP+M1+PTAPC guardring (left), B port marker at col 1
+#   3       : gap (M1 break between guard and inner)
+#   4       : DMYPO (left dummy poly)
+#   5..7    : empty (3 cols of poly pitch)
+#   8       : POR stripe 1
+#   9..11   : empty
+#   12      : POR stripe 2          (for N >= 2)
+#   ...                              (stripes at 8 + 4*i)
+#   4N+4    : POR stripe N
+#   4N+5..7 : empty
+#   4N+8    : DMYPO (right dummy)
+#   4N+9    : gap
+#   4N+10..12 : PTAP+M1+PTAPC guardring (right)
+# Cell width = 4*N + 13 cols.
+#
+# Companion RPPO{N}_TAPTOP / RPPO{N}_TAPBOT cells provide the horizontal
+# guardring strap, matching the *TAPTOP / *TAPBOT family for transistors.
+# RPPO{N}_TOP / RPPO_P{N}_TOP SPICE wrappers stack TAPBOT + RPPO + TAPTOP.
 
 RES_ROWS = 12
-
-
-def _stripe_cols(N):
-    return [2 + 4 * i for i in range(N)]
+TAP_ROWS = 7
+GUARD_W = 3  # vertical guard width on each side
 
 
 def _res_cell_cols(N):
-    return 4 * N + 1
+    return 4 * N + 13
+
+
+def _stripe_cols(N):
+    return [8 + 4 * i for i in range(N)]
+
+
+def _inner_range(N):
+    cols = _res_cell_cols(N)
+    return 4, cols - 5  # inner_start (left DMYPO) .. inner_end (right DMYPO)
 
 
 def _por_rows(N):
@@ -173,11 +198,12 @@ def _por_rows(N):
 
 def _dmypo_rows(N):
     cols = _res_cell_cols(N)
+    left, right = _inner_range(N)
     rows = ["-" * cols, "-" * cols]
     for _ in range(RES_ROWS - 2):
         row = ["-"] * cols
-        row[0] = "X"
-        row[cols - 1] = "X"
+        row[left] = "X"
+        row[right] = "X"
         rows.append("".join(row))
     return rows
 
@@ -194,33 +220,68 @@ def _cpoxr_rows(N):
     return rows
 
 
-def _m1_rows(N, mode):
+def _ptap_rows(N):
+    """Vertical guardring on left/right edges, all rows."""
     cols = _res_cell_cols(N)
-    sc = _stripe_cols(N)
     rows = []
     for r in range(RES_ROWS):
         row = ["-"] * cols
+        for c in range(GUARD_W):
+            row[c] = "X"
+        for c in range(cols - GUARD_W, cols):
+            row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _ptapc_rows(N):
+    """PTAP contact in central rows of the guard."""
+    cols = _res_cell_cols(N)
+    rows = []
+    for r in range(RES_ROWS):
+        row = ["-"] * cols
+        if r in (3, 4, 5, 6, 7, 8):
+            row[1] = "X"
+            row[cols - 2] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _m1_rows(N, mode):
+    cols = _res_cell_cols(N)
+    sc = _stripe_cols(N)
+    inner_start, inner_end = _inner_range(N)
+    rows = []
+    for r in range(RES_ROWS):
+        row = ["-"] * cols
+        # Always: vertical guard M1 on both edges
+        for c in range(GUARD_W):
+            row[c] = "X"
+        for c in range(cols - GUARD_W, cols):
+            row[c] = "X"
+        # B port marker at row 5 col 1 (inside left guard)
+        if r == 5:
+            row[1] = "B"
+        # Inner trunks (separated from guard by a 1-col gap on each side)
         if mode == "P":
             if r == 0:
-                row = ["X"] * cols
-                row[0] = "N"
+                for c in range(inner_start, inner_end + 1):
+                    row[c] = "X"
+                row[inner_start] = "N"
             elif r in (1, 2, 3):
                 for c in sc:
                     row[c] = "X"
             elif r in (RES_ROWS - 2, RES_ROWS - 1):
-                row = ["X"] * cols
-                row[cols - 1] = "P"
+                for c in range(inner_start, inner_end + 1):
+                    row[c] = "X"
+                row[inner_end] = "P"
         elif mode == "S":
             if r == 0:
-                for c in range(sc[0] + 1):
-                    row[c] = "X"
-                row[0] = "N"
+                row[sc[0]] = "N"
                 for k in range((N - 1) // 2):
                     for c in range(sc[2 * k + 1], sc[2 * k + 2] + 1):
                         row[c] = "X"
-                for c in range(sc[N - 1], cols):
-                    row[c] = "X"
-                row[cols - 1] = "P"
+                row[sc[-1]] = "P"
             elif r in (1, 2, 3):
                 for c in sc:
                     row[c] = "X"
@@ -254,33 +315,115 @@ def _build_resistor(name, N, mode):
             ["POR"]   + _por_rows(N),
             ["DMYPO"] + _dmypo_rows(N),
             ["CPOXR"] + _cpoxr_rows(N),
+            ["PTAP"]  + _ptap_rows(N),
+            ["PTAPC"] + _ptapc_rows(N),
             ["M1"]    + _m1_rows(N, mode),
         ],
     }
 
 
+def _tap_rows(N, layer, is_top):
+    """Rows for a TAP cell. PTAP and M1 share the same shape: horizontal
+    strap in the middle (rows 2-4), vertical guard at the edge that abuts
+    the resistor (rows 5-6 for TAPTOP, 0-1 for TAPBOT). PTAPC is a single
+    contact row inside the horizontal strap."""
+    cols = _res_cell_cols(N)
+    rows = []
+    for r in range(TAP_ROWS):
+        row = ["-"] * cols
+        is_strap = r in (2, 3, 4)
+        is_guard = (r in (5, 6) and is_top) or (r in (0, 1) and not is_top)
+        if layer in ("PTAP", "M1"):
+            if is_strap:
+                row = ["X"] * cols
+            elif is_guard:
+                for c in range(GUARD_W):
+                    row[c] = "X"
+                for c in range(cols - GUARD_W, cols):
+                    row[c] = "X"
+        elif layer == "PTAPC":
+            if r == 3:
+                margin = 4
+                for c in range(margin, cols - margin):
+                    row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _build_tap(N, is_top):
+    suffix = "TOP" if is_top else "BOT"
+    return {
+        "name": f"RPPO{N}_TAP{suffix}",
+        "class": "cIcCore::PatternTile",
+        "abstract": 0,
+        "yoffset": -0.5,
+        "xoffset": -0.5,
+        "fillCoordinatesFromStrings": [
+            ["PTAP"]  + _tap_rows(N, "PTAP",  is_top),
+            ["M1"]    + _tap_rows(N, "M1",    is_top),
+            ["PTAPC"] + _tap_rows(N, "PTAPC", is_top),
+        ],
+    }
+
+
+def _build_wrapper(name, inner_cell, N):
+    return {
+        "name": name,
+        "spice": [
+            f".subckt {name} P N B",
+            f"xa1 RPPO{N}_TAPBOT",
+            f"xa2 P N B {inner_cell}",
+            f"xa3 RPPO{N}_TAPTOP",
+            ".ends",
+        ],
+    }
+
+
+# Variants by (resistor cell name, unit count, series/parallel mode).
+RESISTOR_VARIANTS = [
+    ("RPPO1",   1,  "P"),
+    ("RPPO2",   2,  "S"),
+    ("RPPO4",   4,  "S"),
+    ("RPPO8",   8,  "S"),
+    ("RPPO16", 16,  "S"),
+    ("RPPO_P2",   2,  "P"),
+    ("RPPO_P4",   4,  "P"),
+    ("RPPO_P8",   8,  "P"),
+    ("RPPO_P16", 16,  "P"),
+]
+
+
 def write_resistors():
-    cells = [_build_resistor("RES1", 1, "P")]
-    for N in (2, 4, 8, 16):
-        cells.append(_build_resistor(f"RES{N}", N, "S"))
-    for N in (2, 4, 8, 16):
-        cells.append(_build_resistor(f"RES_P{N}", N, "P"))
+    cells = []
+    # 1. Resistor cells
+    for name, N, mode in RESISTOR_VARIANTS:
+        cells.append(_build_resistor(name, N, mode))
+    # 2. Per-width tap cells (one pair per unique N)
+    for N in sorted({N for _, N, _ in RESISTOR_VARIANTS}):
+        cells.append(_build_tap(N, is_top=True))
+        cells.append(_build_tap(N, is_top=False))
+    # 3. SPICE wrappers stacking tap + resistor + tap
+    for name, N, _mode in RESISTOR_VARIANTS:
+        cells.append(_build_wrapper(f"{name}_TOP", name, N))
     with open(RES_OUT_PATH, "w") as f:
         json.dump({"cells": cells}, f, indent=2)
+
+
+def resistor_wrapper_names():
+    return [f"{name}_TOP" for name, _N, _mode in RESISTOR_VARIANTS]
 
 
 # --- Top-level cell ------------------------------------------------------
 
 
 def combined_top_spice():
-    """Top-level wrapper that stacks every *CTOP cell. Uniform widths
-    let them tile cleanly. With prefix=REYATR_ in ip.json this becomes
-    REYATR_TOP. NMOS goes first (bottom), PMOS second (top); the first
-    PMOS instance carries a yoffset so the NWELL doesn't overlap the
-    NMOS NDIFF below it."""
+    """Top-level wrapper that stacks every *CTOP cell plus the resistor
+    wrappers. With prefix=REYATR_ in ip.json this becomes REYATR_TOP.
+    NMOS goes first (bottom), PMOS second (top, with yoffset on the first
+    PMOS to clear the NWELL extension), then resistor wrappers."""
     instances = []
     i = 0
-    order = [t for t in ("N", "P") if t in TYPES]  # NMOS bottom, PMOS top
+    order = [t for t in ("N", "P") if t in TYPES]
     first_pmos = True
     for t in order:
         for c in CONTACTS:
@@ -290,6 +433,9 @@ def combined_top_spice():
                 line += f" yoffset={PMOS_BOUNDARY_YOFFSET}"
                 first_pmos = False
             instances.append(line)
+    for wrapper in resistor_wrapper_names():
+        i += 1
+        instances.append(f"x{i} P{i} N{i} B {wrapper}")
     return {
         "name": "TOP",
         "spice": [".subckt TOP B", *instances, ".ends"],
