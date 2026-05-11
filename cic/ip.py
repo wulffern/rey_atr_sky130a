@@ -36,33 +36,39 @@ def load_abstract_cells():
     return cells
 
 
-def expand_row(row, c, target_c):
+# Layers that should keep their base 19-col pattern (no active widening,
+# no left-pad). All G/S/D/B port markers on M2 and VIA1 then sit at
+# constant cell columns (G@4, S@7, D@11) across every contact count, so
+# the externally visible M2 routing tracks align across variants. Other
+# layers (PO, OD, M1, ...) still active-widen and left-pad so the device
+# and the well-tap edges behave normally.
+FIXED_LAYERS = {"M2", "VIA1"}
+
+
+def expand_row(row, c, target_c, layer=None):
     """
     Expand a base 19-col pattern row to (17 + target_c) columns.
 
-    Step 1 - active widening: duplicate column 9 (c-2) times. This is the
-        same rule the runtime copyColumns(offset=9, length=1, count=c-2)
-        applies, which widens the diff/poly/M1/M2 active region of the
-        device.
-    Step 2 - bulk-fill padding: duplicate column 3 and column 15 to bring
-        the row to the target width. Both columns sit in the bulk-fill
-        region between tap edge and active region for every layer of
-        BULKP/BULKP2/BULKN/BULKN2 and the *TAP* cells, so duplicating
-        them preserves the per-layer filler character (- or x) without
-        disturbing the device or the tap edges.
+    For layers in FIXED_LAYERS: keep the base 19 cols unchanged and
+        right-pad with dashes to the target width. Marker positions on
+        M2/VIA1 stay at their base columns for every contact count.
+
+    For everything else:
+        Step 1 - active widening: duplicate column 9 (c-2) times.
+        Step 2 - left-pad: duplicate column 3 (target_c - c) times, so
+            the right tap stays at the cell's right edge and D-side
+            markers on M1 land at a constant column.
     """
     if len(row) != BASE_WIDTH:
         raise ValueError(f"expected {BASE_WIDTH}-col row, got {len(row)}: {row!r}")
 
+    target_len = BASE_WIDTH + (target_c - 2)  # 25 cols for target_c=8
+
+    if layer in FIXED_LAYERS:
+        return row + "-" * (target_len - len(row))
+
     n_active = c - 2
     expanded = row[:9] + row[9] * n_active + row[9:]
-
-    # All padding goes on the left so the drain marker (originally at
-    # col 11 in M2 row 9) lands at the same column across every contact
-    # count: col 11 + n_active + pad_left = 11 + (c-2) + (target_c-c) =
-    # 9 + target_c. The right tap drifts left with smaller variants
-    # but stays at the cell's right edge because the pad is inserted
-    # before col 3 of the device, after the left tap.
     pad_left = target_c - c
     if pad_left > 0:
         expanded = expanded[:3] + expanded[3] * pad_left + expanded[3:]
@@ -71,7 +77,7 @@ def expand_row(row, c, target_c):
 
 def expand_layer(layer_entry, c, target_c):
     layer = layer_entry[0]
-    return [layer] + [expand_row(r, c, target_c) for r in layer_entry[1:]]
+    return [layer] + [expand_row(r, c, target_c, layer) for r in layer_entry[1:]]
 
 
 def build_concrete(name, c, target_c, abstract_cells, base_pattern, intermediate, extra_layers):
@@ -386,10 +392,10 @@ RESISTOR_VARIANTS = [
     ("RPPO4",   4,  "S"),
     ("RPPO8",   8,  "S"),
     ("RPPO16", 16,  "S"),
-    ("RPPO_P2",   2,  "P"),
-    ("RPPO_P4",   4,  "P"),
-    ("RPPO_P8",   8,  "P"),
-    ("RPPO_P16", 16,  "P"),
+#    ("RPPO_P2",   2,  "P"),
+#    ("RPPO_P4",   4,  "P"),
+#    ("RPPO_P8",   8,  "P"),
+#    ("RPPO_P16", 16,  "P"),
 ]
 
 
