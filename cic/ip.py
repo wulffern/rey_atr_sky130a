@@ -74,10 +74,21 @@ def expand_row(row, c, target_c, layer=None):
     expanded = row[:9] + row[9] * n_active + row[9:]
     pad = target_c - c
     if pad > 0:
-        # Insert dashes just before the right tap (which sits at base
-        # cols 16-18, now at cols 16+n_active..18+n_active after step 1).
+        # Insert just before the right tap. If the chars on both sides
+        # of the insertion point are the same non-dash char, we're
+        # inside a continuous strap (e.g. the horizontal M1/PTAP strap
+        # in *TAPTOP / *TAPBOT rows) and the pad should extend it so
+        # the bulk-bias guard ring stays unbroken across every variant.
+        # Otherwise pad with '-' so we don't create unwanted geometry
+        # in the empty bulk area of the BULK* cells.
         pad_pos = 16 + n_active
-        expanded = expanded[:pad_pos] + "-" * pad + expanded[pad_pos:]
+        left_char = expanded[pad_pos - 1] if pad_pos > 0 else "-"
+        right_char = expanded[pad_pos] if pad_pos < len(expanded) else "-"
+        if left_char == right_char and left_char != "-":
+            pad_char = left_char
+        else:
+            pad_char = "-"
+        expanded = expanded[:pad_pos] + pad_char * pad + expanded[pad_pos:]
     return expanded
 
 
