@@ -127,38 +127,28 @@ def variants_for_type(t):
     ]
 
 
-def build_shared_tap(is_top, abstract_cells):
-    """Build a single TAPTOP / TAPBOT cell that works for every PCH and
-    NCH stack. Combines the NTAP+NTAPC geometry from PTAPTOP/PTAPBOT
-    (PMOS body tap inside NWELL) with the PTAP+PTAPC geometry from
-    NTAPTOP/NTAPBOT (NMOS body tap inside PSUB), plus the shared M1
-    strap. Built at c=target_c so the strap is full width and continuous."""
-    name = "TAPTOP" if is_top else "TAPBOT"
-    p_src = abstract_cells["PTAPTOP" if is_top else "PTAPBOT"]
-    n_src = abstract_cells["NTAPTOP" if is_top else "NTAPBOT"]
-    layers = []
-    # NTAP + NTAPC for the PMOS body tap path
-    for le in p_src["fillCoordinatesFromStrings"]:
-        if le[0] in ("NTAP", "NTAPC"):
-            layers.append(expand_layer(le, TARGET_C, TARGET_C))
-    # PTAP + PTAPC for the NMOS body tap path
-    for le in n_src["fillCoordinatesFromStrings"]:
-        if le[0] in ("PTAP", "PTAPC"):
-            layers.append(expand_layer(le, TARGET_C, TARGET_C))
-    # Shared M1 strap (same shape in both sources, take one)
-    for le in p_src["fillCoordinatesFromStrings"]:
-        if le[0] == "M1":
-            layers.append(expand_layer(le, TARGET_C, TARGET_C))
-            break
+def build_shared_tap(t, is_top, abstract_cells):
+    """Build the shared TAPTOP/TAPBOT for one transistor type ('P' or
+    'N'). For t='P' the cell carries the PMOS body tap (NTAP + NTAPC
+    from PTAPTOP/PTAPBOT) inside NWELL. For t='N' it carries the NMOS
+    body tap (PTAP + PTAPC from NTAPTOP/NTAPBOT) inside PSUB. Built at
+    c=target_c so the M1 strap is full-width and continuous, and used
+    by every contact-count variant of that type."""
+    base_name = ("PTAPTOP" if t == "P" else "NTAPTOP") if is_top else \
+                ("PTAPBOT" if t == "P" else "NTAPBOT")
+    src = abstract_cells[base_name]
+    layers = [expand_layer(le, TARGET_C, TARGET_C) for le in src["fillCoordinatesFromStrings"]]
     cell = {
-        "name": name,
-        "class": "cIcCore::PatternTile",
+        "name": f"{t}CH_TAP{'TOP' if is_top else 'BOT'}",
+        "class": src.get("class", "cIcCore::PatternTile"),
         "abstract": 0,
-        "yoffset": p_src.get("yoffset", -0.5),
-        "xoffset": p_src.get("xoffset", -1.5),
-        "widthoffset": p_src.get("widthoffset", -2),
+        "yoffset": src.get("yoffset", -0.5),
+        "xoffset": src.get("xoffset", -1.5),
+        "widthoffset": src.get("widthoffset", -2),
         "fillCoordinatesFromStrings": layers,
     }
+    if "beforePlace" in src:
+        cell["beforePlace"] = src["beforePlace"]
     return cell
 
 
@@ -168,19 +158,21 @@ def variant_name(base, suffix):
     return f"{base}{suffix}"
 
 
-def top_spice(name):
+def top_spice(name, t):
+    tap_bot = f"{t}CH_TAPBOT"
+    tap_top = f"{t}CH_TAPTOP"
     return {
         "name": f"{name}TOP",
         "spice": [
             f".subckt {name}TOP B",
-            f"xa1 TAPBOT",
+            f"xa1 {tap_bot}",
             f"xa2 D2 G2 S2 B {name}1F2",
             f"xa3 D3 G3 S3 B {name}5F0",
-            f"xa4 TAPTOP",
-            f"xb1 TAPBOT",
+            f"xa4 {tap_top}",
+            f"xb1 {tap_bot}",
             f"xb2 D4 G4 S4 B {name}1F2",
             f"xb3 D5 G5 S5 B {name}5F0",
-            f"xb4 TAPTOP",
+            f"xb4 {tap_top}",
             ".ends",
         ],
     }
@@ -497,9 +489,12 @@ def main():
     cells_out = []
     cells_list = []  # matches the previous cells.json (only *1F2 and *5F0)
 
-    # Two shared tap cells, used by every *CTOP stack.
-    cells_out.append(build_shared_tap(is_top=False, abstract_cells=abstract_cells))
-    cells_out.append(build_shared_tap(is_top=True,  abstract_cells=abstract_cells))
+    # One TAPTOP and one TAPBOT per transistor type (PMOS and NMOS),
+    # shared across every contact-count variant of that type. PMOS tap
+    # is NTAP/NTAPC inside NWELL; NMOS tap is PTAP/PTAPC inside PSUB.
+    for t in TYPES:
+        cells_out.append(build_shared_tap(t, is_top=False, abstract_cells=abstract_cells))
+        cells_out.append(build_shared_tap(t, is_top=True,  abstract_cells=abstract_cells))
 
     for t in TYPES:
         for c in CONTACTS:
@@ -509,7 +504,7 @@ def main():
                 cells_out.append(
                     build_concrete(name, c, TARGET_C, abstract_cells, base_pattern, intermediate, extra_layers)
                 )
-            cells_out.append(top_spice(base))
+            cells_out.append(top_spice(base, t))
 
             cells_list.append(f"{base}1F2")
             cells_list.append(f"{base}5F0")

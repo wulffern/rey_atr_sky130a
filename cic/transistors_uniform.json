@@ -1,7 +1,7 @@
 {
   "cells": [
     {
-      "name": "TAPBOT",
+      "name": "PCH_TAPBOT",
       "class": "cIcCore::PatternTile",
       "abstract": 0,
       "yoffset": -0.5,
@@ -19,36 +19,6 @@
           "-------------------------"
         ],
         [
-          "NTAPC",
-          "-------------------------",
-          "-------------------------",
-          "-------------------------",
-          "----xxxxxxxxxxxxxxxx-----",
-          "-------------------------",
-          "-------------------------",
-          "-------------------------"
-        ],
-        [
-          "PTAP",
-          "xxx-------------------xxx",
-          "xxx-------------------xxx",
-          "xxxxxxxxxxxxxxxxxxxxxxxxx",
-          "xxxxxxxxxxxxxxxxxxxxxxxxx",
-          "xxxxxxxxxxxxxxxxxxxxxxxxx",
-          "-------------------------",
-          "-------------------------"
-        ],
-        [
-          "PTAPC",
-          "-------------------------",
-          "-------------------------",
-          "-------------------------",
-          "----xxxxxxxxxxxxxxxx-----",
-          "-------------------------",
-          "-------------------------",
-          "-------------------------"
-        ],
-        [
           "M1",
           "xxx-------------------xxx",
           "xxx-------------------xxx",
@@ -57,11 +27,34 @@
           "xxxxxxxxxxxxxxxxxxxxxxxxx",
           "-------------------------",
           "-------------------------"
+        ],
+        [
+          "NTAPC",
+          "-------------------------",
+          "-------------------------",
+          "-------------------------",
+          "----xxxxxxxxxxxxxxxx-----",
+          "-------------------------",
+          "-------------------------",
+          "-------------------------"
         ]
-      ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
     },
     {
-      "name": "TAPTOP",
+      "name": "PCH_TAPTOP",
       "class": "cIcCore::PatternTile",
       "abstract": 0,
       "yoffset": -0.5,
@@ -79,6 +72,16 @@
           "xxx-------------------xxx"
         ],
         [
+          "M1",
+          "-------------------------",
+          "-------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx-------------------xxx",
+          "xxx-------------------xxx"
+        ],
+        [
           "NTAPC",
           "-------------------------",
           "-------------------------",
@@ -87,9 +90,95 @@
           "-------------------------",
           "-------------------------",
           "-------------------------"
-        ],
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_TAPBOT",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
         [
           "PTAP",
+          "xxx-------------------xxx",
+          "xxx-------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "-------------------------",
+          "-------------------------"
+        ],
+        [
+          "M1",
+          "xxx-------------------xxx",
+          "xxx-------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "-------------------------",
+          "-------------------------"
+        ],
+        [
+          "PTAPC",
+          "-------------------------",
+          "-------------------------",
+          "-------------------------",
+          "----xxxxxxxxxxxxxxxx-----",
+          "-------------------------",
+          "-------------------------",
+          "-------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_TAPTOP",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "-------------------------",
+          "-------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx-------------------xxx",
+          "xxx-------------------xxx"
+        ],
+        [
+          "M1",
           "-------------------------",
           "-------------------------",
           "xxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -107,18 +196,21 @@
           "-------------------------",
           "-------------------------",
           "-------------------------"
-        ],
-        [
-          "M1",
-          "-------------------------",
-          "-------------------------",
-          "xxxxxxxxxxxxxxxxxxxxxxxxx",
-          "xxxxxxxxxxxxxxxxxxxxxxxxx",
-          "xxxxxxxxxxxxxxxxxxxxxxxxx",
-          "xxx-------------------xxx",
-          "xxx-------------------xxx"
         ]
-      ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
     },
     {
       "name": "PCH_2C1F2",
@@ -599,14 +691,14 @@
       "name": "PCH_2CTOP",
       "spice": [
         ".subckt PCH_2CTOP B",
-        "xa1 TAPBOT",
+        "xa1 PCH_TAPBOT",
         "xa2 D2 G2 S2 B PCH_2C1F2",
         "xa3 D3 G3 S3 B PCH_2C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 PCH_TAPTOP",
+        "xb1 PCH_TAPBOT",
         "xb2 D4 G4 S4 B PCH_2C1F2",
         "xb3 D5 G5 S5 B PCH_2C5F0",
-        "xb4 TAPTOP",
+        "xb4 PCH_TAPTOP",
         ".ends"
       ]
     },
@@ -1089,14 +1181,14 @@
       "name": "PCH_4CTOP",
       "spice": [
         ".subckt PCH_4CTOP B",
-        "xa1 TAPBOT",
+        "xa1 PCH_TAPBOT",
         "xa2 D2 G2 S2 B PCH_4C1F2",
         "xa3 D3 G3 S3 B PCH_4C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 PCH_TAPTOP",
+        "xb1 PCH_TAPBOT",
         "xb2 D4 G4 S4 B PCH_4C1F2",
         "xb3 D5 G5 S5 B PCH_4C5F0",
-        "xb4 TAPTOP",
+        "xb4 PCH_TAPTOP",
         ".ends"
       ]
     },
@@ -1579,14 +1671,14 @@
       "name": "PCH_6CTOP",
       "spice": [
         ".subckt PCH_6CTOP B",
-        "xa1 TAPBOT",
+        "xa1 PCH_TAPBOT",
         "xa2 D2 G2 S2 B PCH_6C1F2",
         "xa3 D3 G3 S3 B PCH_6C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 PCH_TAPTOP",
+        "xb1 PCH_TAPBOT",
         "xb2 D4 G4 S4 B PCH_6C1F2",
         "xb3 D5 G5 S5 B PCH_6C5F0",
-        "xb4 TAPTOP",
+        "xb4 PCH_TAPTOP",
         ".ends"
       ]
     },
@@ -2069,14 +2161,14 @@
       "name": "PCH_8CTOP",
       "spice": [
         ".subckt PCH_8CTOP B",
-        "xa1 TAPBOT",
+        "xa1 PCH_TAPBOT",
         "xa2 D2 G2 S2 B PCH_8C1F2",
         "xa3 D3 G3 S3 B PCH_8C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 PCH_TAPTOP",
+        "xb1 PCH_TAPBOT",
         "xb2 D4 G4 S4 B PCH_8C1F2",
         "xb3 D5 G5 S5 B PCH_8C5F0",
-        "xb4 TAPTOP",
+        "xb4 PCH_TAPTOP",
         ".ends"
       ]
     },
@@ -2559,14 +2651,14 @@
       "name": "NCH_2CTOP",
       "spice": [
         ".subckt NCH_2CTOP B",
-        "xa1 TAPBOT",
+        "xa1 NCH_TAPBOT",
         "xa2 D2 G2 S2 B NCH_2C1F2",
         "xa3 D3 G3 S3 B NCH_2C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 NCH_TAPTOP",
+        "xb1 NCH_TAPBOT",
         "xb2 D4 G4 S4 B NCH_2C1F2",
         "xb3 D5 G5 S5 B NCH_2C5F0",
-        "xb4 TAPTOP",
+        "xb4 NCH_TAPTOP",
         ".ends"
       ]
     },
@@ -3049,14 +3141,14 @@
       "name": "NCH_4CTOP",
       "spice": [
         ".subckt NCH_4CTOP B",
-        "xa1 TAPBOT",
+        "xa1 NCH_TAPBOT",
         "xa2 D2 G2 S2 B NCH_4C1F2",
         "xa3 D3 G3 S3 B NCH_4C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 NCH_TAPTOP",
+        "xb1 NCH_TAPBOT",
         "xb2 D4 G4 S4 B NCH_4C1F2",
         "xb3 D5 G5 S5 B NCH_4C5F0",
-        "xb4 TAPTOP",
+        "xb4 NCH_TAPTOP",
         ".ends"
       ]
     },
@@ -3539,14 +3631,14 @@
       "name": "NCH_6CTOP",
       "spice": [
         ".subckt NCH_6CTOP B",
-        "xa1 TAPBOT",
+        "xa1 NCH_TAPBOT",
         "xa2 D2 G2 S2 B NCH_6C1F2",
         "xa3 D3 G3 S3 B NCH_6C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 NCH_TAPTOP",
+        "xb1 NCH_TAPBOT",
         "xb2 D4 G4 S4 B NCH_6C1F2",
         "xb3 D5 G5 S5 B NCH_6C5F0",
-        "xb4 TAPTOP",
+        "xb4 NCH_TAPTOP",
         ".ends"
       ]
     },
@@ -4029,14 +4121,14 @@
       "name": "NCH_8CTOP",
       "spice": [
         ".subckt NCH_8CTOP B",
-        "xa1 TAPBOT",
+        "xa1 NCH_TAPBOT",
         "xa2 D2 G2 S2 B NCH_8C1F2",
         "xa3 D3 G3 S3 B NCH_8C5F0",
-        "xa4 TAPTOP",
-        "xb1 TAPBOT",
+        "xa4 NCH_TAPTOP",
+        "xb1 NCH_TAPBOT",
         "xb2 D4 G4 S4 B NCH_8C1F2",
         "xb3 D5 G5 S5 B NCH_8C5F0",
-        "xb4 TAPTOP",
+        "xb4 NCH_TAPTOP",
         ".ends"
       ]
     },
