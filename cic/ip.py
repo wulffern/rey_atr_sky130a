@@ -16,6 +16,7 @@ import os
 CIC_DIR = os.path.dirname(os.path.abspath(__file__))
 TRANSISTORS_PATH = os.path.join(CIC_DIR, "transistors.json")
 OUT_PATH = os.path.join(CIC_DIR, "transistors_uniform.json")
+RES_OUT_PATH = os.path.join(CIC_DIR, "resistors_uniform.json")
 CELLS_LIST_PATH = os.path.join(CIC_DIR, "cells")
 CELLS_JSON_PATH = os.path.join(CIC_DIR, "cells.json")
 
@@ -139,6 +140,138 @@ def top_spice(name):
 PMOS_BOUNDARY_YOFFSET = 10  # vertical-grid units; gap at NMOS->PMOS seam to clear NWELL extension
 
 
+# --- Resistor generation -------------------------------------------------
+#
+# Unit-based GdsPatternHighResistor cells. Each variant is a fresh cell
+# built around a fixed unit stripe (constant L and W) so R_unit is the
+# same everywhere. Cell width = 4*N + 1 columns; stripe at col 2 + 4i for
+# each of N units. Series variants put both ports at the top with
+# zig-zag M1 trunks; parallel variants use full top trunk (N port) and
+# full bottom trunk (P port).
+
+RES_ROWS = 12
+
+
+def _stripe_cols(N):
+    return [2 + 4 * i for i in range(N)]
+
+
+def _res_cell_cols(N):
+    return 4 * N + 1
+
+
+def _por_rows(N):
+    cols = _res_cell_cols(N)
+    rows = ["-" * cols, "-" * cols]
+    for _ in range(RES_ROWS - 2):
+        row = ["-"] * cols
+        for sc in _stripe_cols(N):
+            row[sc] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _dmypo_rows(N):
+    cols = _res_cell_cols(N)
+    rows = ["-" * cols, "-" * cols]
+    for _ in range(RES_ROWS - 2):
+        row = ["-"] * cols
+        row[0] = "X"
+        row[cols - 1] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _cpoxr_rows(N):
+    cols = _res_cell_cols(N)
+    rows = []
+    for r in range(RES_ROWS):
+        row = ["-"] * cols
+        if r in (2, 3, RES_ROWS - 2, RES_ROWS - 1):
+            for sc in _stripe_cols(N):
+                row[sc] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _m1_rows(N, mode):
+    cols = _res_cell_cols(N)
+    sc = _stripe_cols(N)
+    rows = []
+    for r in range(RES_ROWS):
+        row = ["-"] * cols
+        if mode == "P":
+            if r == 0:
+                row = ["X"] * cols
+                row[0] = "N"
+            elif r in (1, 2, 3):
+                for c in sc:
+                    row[c] = "X"
+            elif r in (RES_ROWS - 2, RES_ROWS - 1):
+                row = ["X"] * cols
+                row[cols - 1] = "P"
+        elif mode == "S":
+            if r == 0:
+                for c in range(sc[0] + 1):
+                    row[c] = "X"
+                row[0] = "N"
+                for k in range((N - 1) // 2):
+                    for c in range(sc[2 * k + 1], sc[2 * k + 2] + 1):
+                        row[c] = "X"
+                for c in range(sc[N - 1], cols):
+                    row[c] = "X"
+                row[cols - 1] = "P"
+            elif r in (1, 2, 3):
+                for c in sc:
+                    row[c] = "X"
+            elif r in (RES_ROWS - 2, RES_ROWS - 1):
+                for k in range(N // 2):
+                    for c in range(sc[2 * k], sc[2 * k + 1] + 1):
+                        row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _build_resistor(name, N, mode):
+    return {
+        "name": name,
+        "class": "Gds::GdsPatternHighResistor",
+        "yoffset": -0.5,
+        "xoffset": -0.5,
+        "polyWidthAdjust": 0,
+        "abstract": 0,
+        "afterNew": {
+            "horizontalGridMultiplier": 1.2,
+            "verticalGridMultiplier": 3,
+        },
+        "beforePlace": {
+            "addEnclosuresByRectangle": [
+                ["PO", [0, 2, "width", 6], ["OP"]],
+                ["PO", ["self"], ["PWT"]],
+            ]
+        },
+        "fillCoordinatesFromStrings": [
+            ["POR"]   + _por_rows(N),
+            ["DMYPO"] + _dmypo_rows(N),
+            ["CPOXR"] + _cpoxr_rows(N),
+            ["M1"]    + _m1_rows(N, mode),
+        ],
+    }
+
+
+def write_resistors():
+    cells = [_build_resistor("RES1", 1, "P")]
+    for N in (2, 4, 8, 16):
+        cells.append(_build_resistor(f"RES{N}", N, "S"))
+    for N in (2, 4, 8, 16):
+        cells.append(_build_resistor(f"RES_P{N}", N, "P"))
+    with open(RES_OUT_PATH, "w") as f:
+        json.dump({"cells": cells}, f, indent=2)
+
+
+# --- Top-level cell ------------------------------------------------------
+
+
 def combined_top_spice():
     """Top-level wrapper that stacks every *CTOP cell. Uniform widths
     let them tile cleanly. With prefix=REYATR_ in ip.json this becomes
@@ -192,6 +325,8 @@ def main():
         f.write("CELLS = " + " ".join(cells_list))
     with open(CELLS_JSON_PATH, "w") as f:
         json.dump(cells_list, f)
+
+    write_resistors()
 
 
 if __name__ == "__main__":

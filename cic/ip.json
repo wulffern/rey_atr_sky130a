@@ -6,7 +6,8 @@
 	},
 	"include" : [
 		"transistors.json",
-		"transistors_uniform.json"
+		"transistors_uniform.json",
+		"resistors_uniform.json"
 
 	],
     "cells" : []
