@@ -55,9 +55,12 @@ def expand_row(row, c, target_c, layer=None):
 
     For everything else:
         Step 1 - active widening: duplicate column 9 (c-2) times.
-        Step 2 - left-pad: duplicate column 3 (target_c - c) times, so
-            the right tap stays at the cell's right edge and D-side
-            markers on M1 land at a constant column.
+        Step 2 - pad inserted between the active region and the right
+            tap (at base col 16, shifted by step 1's n_active inserts).
+            This pins the active device to the LEFT side of the cell -
+            the active region keeps its base columns and the empty
+            bulk fill goes on the right - while the right tap still
+            lands at the cell's right edge.
     """
     if len(row) != BASE_WIDTH:
         raise ValueError(f"expected {BASE_WIDTH}-col row, got {len(row)}: {row!r}")
@@ -69,9 +72,12 @@ def expand_row(row, c, target_c, layer=None):
 
     n_active = c - 2
     expanded = row[:9] + row[9] * n_active + row[9:]
-    pad_left = target_c - c
-    if pad_left > 0:
-        expanded = expanded[:3] + expanded[3] * pad_left + expanded[3:]
+    pad = target_c - c
+    if pad > 0:
+        # Insert dashes just before the right tap (which sits at base
+        # cols 16-18, now at cols 16+n_active..18+n_active after step 1).
+        pad_pos = 16 + n_active
+        expanded = expanded[:pad_pos] + "-" * pad + expanded[pad_pos:]
     return expanded
 
 
@@ -308,8 +314,8 @@ def _build_resistor(name, N, mode):
         "polyWidthAdjust": 0,
         "abstract": 0,
         "afterNew": {
-            "horizontalGridMultiplier": 1.2,
-            "verticalGridMultiplier": 3,
+            "horizontalGridMultiplier": 1,
+            "verticalGridMultiplier": 1,
         },
         "beforePlace": {
             "addEnclosuresByRectangle": [
