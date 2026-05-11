@@ -42,7 +42,7 @@ def load_abstract_cells():
 # the externally visible M2 routing tracks align across variants. Other
 # layers (PO, OD, M1, ...) still active-widen and left-pad so the device
 # and the well-tap edges behave normally.
-FIXED_LAYERS = {"M2", "VIA1"}
+FIXED_LAYERS = {}
 
 
 def expand_row(row, c, target_c, layer=None):
@@ -74,21 +74,14 @@ def expand_row(row, c, target_c, layer=None):
     expanded = row[:9] + row[9] * n_active + row[9:]
     pad = target_c - c
     if pad > 0:
-        # Insert just before the right tap. If the chars on both sides
-        # of the insertion point are the same non-dash char, we're
-        # inside a continuous strap (e.g. the horizontal M1/PTAP strap
-        # in *TAPTOP / *TAPBOT rows) and the pad should extend it so
-        # the bulk-bias guard ring stays unbroken across every variant.
-        # Otherwise pad with '-' so we don't create unwanted geometry
-        # in the empty bulk area of the BULK* cells.
-        pad_pos = 16 + n_active
-        left_char = expanded[pad_pos - 1] if pad_pos > 0 else "-"
-        right_char = expanded[pad_pos] if pad_pos < len(expanded) else "-"
-        if left_char == right_char and left_char != "-":
-            pad_char = left_char
-        else:
-            pad_char = "-"
-        expanded = expanded[:pad_pos] + pad_char * pad + expanded[pad_pos:]
+        # Split pad evenly between right (before the right tap) and
+        # left (after the left tap) so the active device is centered
+        # inside the guard ring.
+        pad_left = pad // 2
+        pad_right = pad - pad_left
+        right_pos = 16 + n_active
+        expanded = expanded[:right_pos] + "-" * pad_right + expanded[right_pos:]
+        expanded = expanded[:3] + "-" * pad_left + expanded[3:]
     return expanded
 
 
@@ -131,9 +124,42 @@ def variants_for_type(t):
         ("5F0",     f"{t}CH2",       f"BULK{t}2",    []),
         # LVT_5F0 is named with a different prefix (LVT_<base>5F0)
         ("LVT_5F0", f"{t}CH3",       f"BULK{t}2",    [f"{'P' if t=='P' else 'N'}LVT"]),
-        ("TAPTOP",  None,            f"{t}TAPTOP",   []),
-        ("TAPBOT",  None,            f"{t}TAPBOT",   []),
     ]
+
+
+def build_shared_tap(is_top, abstract_cells):
+    """Build a single TAPTOP / TAPBOT cell that works for every PCH and
+    NCH stack. Combines the NTAP+NTAPC geometry from PTAPTOP/PTAPBOT
+    (PMOS body tap inside NWELL) with the PTAP+PTAPC geometry from
+    NTAPTOP/NTAPBOT (NMOS body tap inside PSUB), plus the shared M1
+    strap. Built at c=target_c so the strap is full width and continuous."""
+    name = "TAPTOP" if is_top else "TAPBOT"
+    p_src = abstract_cells["PTAPTOP" if is_top else "PTAPBOT"]
+    n_src = abstract_cells["NTAPTOP" if is_top else "NTAPBOT"]
+    layers = []
+    # NTAP + NTAPC for the PMOS body tap path
+    for le in p_src["fillCoordinatesFromStrings"]:
+        if le[0] in ("NTAP", "NTAPC"):
+            layers.append(expand_layer(le, TARGET_C, TARGET_C))
+    # PTAP + PTAPC for the NMOS body tap path
+    for le in n_src["fillCoordinatesFromStrings"]:
+        if le[0] in ("PTAP", "PTAPC"):
+            layers.append(expand_layer(le, TARGET_C, TARGET_C))
+    # Shared M1 strap (same shape in both sources, take one)
+    for le in p_src["fillCoordinatesFromStrings"]:
+        if le[0] == "M1":
+            layers.append(expand_layer(le, TARGET_C, TARGET_C))
+            break
+    cell = {
+        "name": name,
+        "class": "cIcCore::PatternTile",
+        "abstract": 0,
+        "yoffset": p_src.get("yoffset", -0.5),
+        "xoffset": p_src.get("xoffset", -1.5),
+        "widthoffset": p_src.get("widthoffset", -2),
+        "fillCoordinatesFromStrings": layers,
+    }
+    return cell
 
 
 def variant_name(base, suffix):
@@ -147,14 +173,14 @@ def top_spice(name):
         "name": f"{name}TOP",
         "spice": [
             f".subckt {name}TOP B",
-            f"xa1 {name}TAPBOT",
+            f"xa1 TAPBOT",
             f"xa2 D2 G2 S2 B {name}1F2",
             f"xa3 D3 G3 S3 B {name}5F0",
-            f"xa4 {name}TAPTOP",
-            f"xb1 {name}TAPBOT",
+            f"xa4 TAPTOP",
+            f"xb1 TAPBOT",
             f"xb2 D4 G4 S4 B {name}1F2",
             f"xb3 D5 G5 S5 B {name}5F0",
-            f"xb4 {name}TAPTOP",
+            f"xb4 TAPTOP",
             ".ends",
         ],
     }
@@ -470,6 +496,10 @@ def main():
 
     cells_out = []
     cells_list = []  # matches the previous cells.json (only *1F2 and *5F0)
+
+    # Two shared tap cells, used by every *CTOP stack.
+    cells_out.append(build_shared_tap(is_top=False, abstract_cells=abstract_cells))
+    cells_out.append(build_shared_tap(is_top=True,  abstract_cells=abstract_cells))
 
     for t in TYPES:
         for c in CONTACTS:
