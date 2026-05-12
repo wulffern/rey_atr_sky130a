@@ -17,6 +17,7 @@ CIC_DIR = os.path.dirname(os.path.abspath(__file__))
 TRANSISTORS_PATH = os.path.join(CIC_DIR, "transistors.json")
 OUT_PATH = os.path.join(CIC_DIR, "transistors_uniform.json")
 RES_OUT_PATH = os.path.join(CIC_DIR, "resistors_uniform.json")
+TOP_OUT_PATH = os.path.join(CIC_DIR, "top.json")
 CELLS_LIST_PATH = os.path.join(CIC_DIR, "cells")
 CELLS_JSON_PATH = os.path.join(CIC_DIR, "cells.json")
 
@@ -509,7 +510,7 @@ def main():
             cells_list.append(f"{base}1F2")
             cells_list.append(f"{base}5F0")
 
-    cells_out.append(combined_top_spice())
+    write_resistors()
 
     out = {"cells": cells_out}
     with open(OUT_PATH, "w") as f:
@@ -520,7 +521,14 @@ def main():
     with open(CELLS_JSON_PATH, "w") as f:
         json.dump(cells_list, f)
 
-    write_resistors()
+    # TOP must be loaded after every cell it references (transistor
+    # *CTOP wrappers in transistors_uniform.json and resistor *_TOP
+    # wrappers in resistors_uniform.json), so write it to a separate
+    # file that ip.json includes last.
+    with open(TOP_OUT_PATH, "w") as f:
+        json.dump({"cells": [combined_top_spice()]}, f, indent=2)
+
+    
 
 
 if __name__ == "__main__":

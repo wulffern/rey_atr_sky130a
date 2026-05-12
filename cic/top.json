@@ -1,0 +1,24 @@
+{
+  "cells": [
+    {
+      "name": "TOP",
+      "spice": [
+        ".subckt TOP B",
+        "x1 B NCH_2CTOP",
+        "x2 B NCH_4CTOP",
+        "x3 B NCH_6CTOP",
+        "x4 B NCH_8CTOP",
+        "x5 B PCH_2CTOP yoffset=10",
+        "x6 B PCH_4CTOP",
+        "x7 B PCH_6CTOP",
+        "x8 B PCH_8CTOP",
+        "x9 P9 N9 B RPPO1_TOP",
+        "x10 P10 N10 B RPPO2_TOP",
+        "x11 P11 N11 B RPPO4_TOP",
+        "x12 P12 N12 B RPPO8_TOP",
+        "x13 P13 N13 B RPPO16_TOP",
+        ".ends"
+      ]
+    }
+  ]
+}
