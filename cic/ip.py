@@ -178,7 +178,27 @@ def build_shared_tap(t, is_top, abstract_cells, name):
 
 
 def _mark_body_port(layers, port="B", layer="M1"):
-    """Put a port marker in the middle of a tap cell's strap row."""
+    """Put a port marker in the middle of a tap cell's strap row.
+
+    One marker, not two, and that is a limitation rather than a choice.
+    The device patterns have the same shortcoming: BULKN/BULKP mark only
+    the left tap column as B, so the right column extracts as an unnamed
+    node and LVS reports it as a pin with no match.
+
+    Marking both columns is what the pattern language is supposed to
+    allow. ciccreator's parser reuses an existing port when it meets a
+    repeated marker (patterntile.cpp: getPort(c) before new Port(c)), and
+    Port::set appends each rectangle to alternates_rectangles_, so the
+    port really does end up holding both shapes. It does not survive
+    being written out: Port::toJson emits Rect::toJson, a single
+    rectangle, and the alternates are dropped. Marking both columns
+    therefore just moves the single label from the left column to the
+    right one, which was measured, and helps nothing.
+
+    Closing it takes three changes together: Port::toJson has to emit the
+    alternates, cicpy's Port has to read them back, and MagicPrinter has
+    to write a label per rectangle. Until then one column stays unnamed.
+    """
     for entry in layers:
         if entry[0] != layer:
             continue
