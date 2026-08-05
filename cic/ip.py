@@ -166,7 +166,32 @@ def build_shared_tap(t, is_top, abstract_cells, name):
     }
     if "beforePlace" in src:
         cell["beforePlace"] = src["beforePlace"]
+
+    #- Mark the strap as the body port. Without it the tap contributes
+    #- geometry with no label, LVS extracts it as an unnamed node and the
+    #- stacked cell fails pin matching: "no pin, node is 0" against the
+    #- schematic's B. The devices and nets match, only the pins do not.
+    #- The marker goes on M1, the same layer the transistor cells put
+    #- their own B port on, in the middle of the horizontal strap.
+    _mark_body_port(layers)
     return cell
+
+
+def _mark_body_port(layers, port="B", layer="M1"):
+    """Put a port marker in the middle of a tap cell's strap row."""
+    for entry in layers:
+        if entry[0] != layer:
+            continue
+        rows = entry[1:]
+        #- the strap is the widest run of the cell, pick the fullest row
+        best = max(range(len(rows)), key=lambda i: rows[i].count("X") + rows[i].count("x"))
+        row = rows[best]
+        cols = [c for c, ch in enumerate(row) if ch in "Xx"]
+        if not cols:
+            return
+        c = cols[len(cols)//2]
+        entry[1 + best] = row[:c] + port + row[c+1:]
+        return
 
 
 def variant_name(base, suffix):
