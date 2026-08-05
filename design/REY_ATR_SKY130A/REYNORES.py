@@ -83,12 +83,23 @@ def beforeRoute(layout):
     #- the same side the outer net's horizontal bar has to cross the inner
     #- net's trunk and lands on its via pad, both being on the horizontal
     #- layer, and no choice of track or cuts avoids it.
-    layout.addOrthogonalConnectivityRoute("M4", "M3", "^VBN$", "onTopLeft,track2", 1, "", "")
+    layout.addOrthogonalConnectivityRoute("M4", "M3", "^VBN$", "onTopLeft,track2,branchtrack0", 1, "", "")
     layout.addOrthogonalConnectivityRoute("M4", "M3", "^VO$", "left,track1", 1, "", "")
 
-    #- 2 DRC errors remain, met2.2 spacing and met2.7 hole area, both
-    #- between the two nets' horizontal bars. They are a cell property, not
-    #- a router one: REYATR puts the D pin at y 360..440 and the G pin at
-    #- 440..520, touching, so two nets landing on a drain and the gate above
-    #- it have nowhere to put their bars. Giving G some clearance from D in
-    #- cic/ip.py is the fix, and it changes every cell in the library.
+    #- branchtrack0 on VBN is not decoration. VBN is diode connected, so it
+    #- lands on a drain and on the gate directly above it, and REYATR puts
+    #- those pins at y 360..440 and 440..520, touching. Routed one branch
+    #- per pin that gives two bars 20 units apart: met2.2 spacing, and the
+    #- 0.079 um2 gap enclosed between them is met2.7 hole area. Two errors
+    #- from one net, not from two nets colliding. branchtrack collapses the
+    #- branches of a net into a single band, which merges the two bars into
+    #- one and removes both. Worth knowing before anyone reaches for the
+    #- pin geometry: no cell has to change for this.
+    #-
+    #- 1 DRC error is left, met3.1, metal3 width under 0.3 um on the
+    #- vertical trunk. Not run to ground. It is a width question rather
+    #- than a placement one, and the trunk measures 60 file units where
+    #- REY_ATR's own M4 rule should give 76, so the width the router used
+    #- does not come from the rule it looks like it should. cic/sky130.tech
+    #- here was re-derived for gamma 200 and its metal rules differ from
+    #- the proven tech_sky130A, which is the first place to look.
