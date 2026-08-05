@@ -368,6 +368,14 @@ def _build_resistor(name, N, mode):
         "xoffset": -0.5,
         "polyWidthAdjust": 0,
         "abstract": 0,
+        #- The transistors want a 0.32 um contact pitch, which is what makes
+        #- their widths match the JNW library they replace, so the global
+        #- horizontalgrid is 16. The resistor stripe wants 0.36 um: below
+        #- that the poly resistor fails DRC, and 0.36 x 7.2 is exactly
+        #- JNWTR_RES8's unit. 16 x 1.125 = 18 puts the stripe back without
+        #- touching the transistors, the same trick jnw_tr uses when it
+        #- gives its RES family a horizontalGridMultiplier of its own.
+        #-
         #- One row has to be tall enough that the two contact rows at each
         #- end of a stripe reach the 2.0 um licon.1c contact length, and
         #- the poly beyond them the 2.16 um li.5 extension. At the base
@@ -375,7 +383,7 @@ def _build_resistor(name, N, mode):
         #- what produced two errors per stripe. x3 gives 1.2 um per row,
         #- the same row height jnw_tr's RES family lands on
         "afterNew": {
-            "horizontalGridMultiplier": 1,
+            "horizontalGridMultiplier": 1.125,
             "verticalGridMultiplier": 3,
         },
         "beforePlace": {

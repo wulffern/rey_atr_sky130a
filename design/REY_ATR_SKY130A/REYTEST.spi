@@ -7,13 +7,13 @@ xr0 VS VDD_1V8 VSS REYATR_RPPO8_TOP
 .ends
 
 .SUBCKT REYATR_NCH_12C5F0 D G S B
-XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=4.68  
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=4.16  
 .ENDS
 .SUBCKT REYATR_PCH_12C5F0 D G S B
-XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=4.68  
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=4.16  
 .ENDS
 .SUBCKT REYATR_LVT_PCH_12C5F0 D G S B
-XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=4.68  
+XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=4.16  
 .ENDS
 .SUBCKT REYATR_RPPO8_TOP P N B
 XA1 N P B REYATR_RPPO8
