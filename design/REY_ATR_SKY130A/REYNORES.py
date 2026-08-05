@@ -56,34 +56,39 @@ def beforeRoute(layout):
     layout.addRouteRing("M2", "VDD_1V8", "t", widthmult=3, spacemult=2)
     layout.addRouteRing("M2", "VSS", "b", widthmult=3, spacemult=2)
 
-    #- addPowerConnection is NOT called, it shorts a whole row here, and
-    #- the reason is a cicpy limit rather than anything about these cells.
-    #- It copies the pin's own rectangle and stretches it to the ring, on
-    #- the pin's own layer, with the via at the ring instead of at the pin.
-    #- So a VSS strap from the source of the upper device runs down through
-    #- the drain and gate of the lower one, in locali, and shorts them.
-    #- This is the same mechanism that shorted the VCP ladder in
-    #- LELOTEMP_OTA, where the layer happened to be M2 instead.
+    layout.addPowerStrap("VDD_1V8", "", "top", align="right")
+    layout.addPowerStrap("VSS", "", "bottom", align="right")
+
+    #- addPowerConnection is not used, it shorts a whole row here. It
+    #- copies the pin's own rectangle and stretches it to the ring on the
+    #- pin's layer, with the via up at the ring, so a VSS strap from the
+    #- upper device's source runs down through the lower device's drain and
+    #- gate. Same mechanism that shorted the VCP ladder in LELOTEMP_OTA,
+    #- different layer. Its geometry cannot be changed, every JNWATR design
+    #- depends on it, so addPowerStrap above is the corrected version:
+    #- strap on the ring's layer, via at the pin, one routing width rather
+    #- than the full width of the pin, and aligned to the far edge of its
+    #- own pin. All four matter. The pmos source pin is 1080 units wide and
+    #- overlaps the drain in x, so a centred strap clears every net but
+    #- still lands 0.13 um from the drain's via pad on the same layer,
+    #- which is met1.2. align="right" buys that clearance.
     #-
-    #- Strapping on the ring's layer with the via down at the pin was tried
-    #- and is not sufficient on its own: the pmos source pin is 1080 units
-    #- wide and overlaps the drain pin in x, so even a correct strap covers
-    #- the column where a signal needs its own via stack. It also changes
-    #- every existing JNWATR design, since there the pins are on M2 and the
-    #- ring on M1, so the same code path fires: LELOTEMP_CMP went from 0
-    #- shorts and 0 DRC to 1 short and 71 DRC errors. A fix has to strap on
-    #- the ring's layer, place the via at the pin, keep the strap narrow
-    #- rather than pin-wide, and stay off the pins it is not connecting.
+    #- Signals then route. VBN has pins in both rows and in every column,
+    #- the shape that could not be routed at all on the JNWATR cells, where
+    #- M2 is full of the cells' own rails so a trunk crossing a column
+    #- lands on another net's access pads. That is LELOTEMP_OTA's VD3.
     #-
-    #- Signals are not routed for the same reason: they need the power
-    #- straps in place first. What was measured, with the straps removed,
-    #- is that VBN routes with 0 shorts on M4/M3 -- pins in both rows and
-    #- every column, the exact shape that could not be routed at all on the
-    #- JNWATR cells, where M2 is full of the cells' own rails. See
-    #- LELOTEMP_OTA's VD3. That is the result this library was built for.
-    #-
-    #- Beyond that, two nets whose pins share rows still cannot both reach
-    #- a trunk: the outer net's horizontal bar crosses the inner net's
-    #- trunk and lands on its via pad, both being on the horizontal layer.
-    #- Opposite trunk directions do not help. Same gap the layout guide
-    #- records as "one net per row channel".
+    #- Two nets whose pins share rows need their trunks sent in opposite
+    #- directions, "left" against the default right. With both trunks on
+    #- the same side the outer net's horizontal bar has to cross the inner
+    #- net's trunk and lands on its via pad, both being on the horizontal
+    #- layer, and no choice of track or cuts avoids it.
+    layout.addOrthogonalConnectivityRoute("M4", "M3", "^VBN$", "onTopLeft,track2", 1, "", "")
+    layout.addOrthogonalConnectivityRoute("M4", "M3", "^VO$", "left,track1", 1, "", "")
+
+    #- 2 DRC errors remain, met2.2 spacing and met2.7 hole area, both
+    #- between the two nets' horizontal bars. They are a cell property, not
+    #- a router one: REYATR puts the D pin at y 360..440 and the G pin at
+    #- 440..520, touching, so two nets landing on a drain and the gate above
+    #- it have nowhere to put their bars. Giving G some clearance from D in
+    #- cic/ip.py is the fix, and it changes every cell in the library.

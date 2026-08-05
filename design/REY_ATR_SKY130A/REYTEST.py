@@ -63,6 +63,9 @@ def beforeRoute(layout):
     layout.addRouteRing("M2", "VDD_1V8", "t", widthmult=3, spacemult=2)
     layout.addRouteRing("M2", "VSS", "b", widthmult=3, spacemult=2)
 
+    layout.addPowerStrap("VDD_1V8", "", "top", align="right")
+    layout.addPowerStrap("VSS", "", "bottom", align="right")
+
     #- addPowerConnection is NOT called, it shorts a whole row here, and
     #- the reason is a cicpy limit rather than anything about these cells.
     #- It copies the pin's own rectangle and stretches it to the ring, on
