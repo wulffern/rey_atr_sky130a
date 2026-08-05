@@ -96,10 +96,19 @@ def beforeRoute(layout):
     #- one and removes both. Worth knowing before anyone reaches for the
     #- pin geometry: no cell has to change for this.
     #-
-    #- 1 DRC error is left, met3.1, metal3 width under 0.3 um on the
-    #- vertical trunk. Not run to ground. It is a width question rather
-    #- than a placement one, and the trunk measures 60 file units where
-    #- REY_ATR's own M4 rule should give 76, so the width the router used
-    #- does not come from the rule it looks like it should. cic/sky130.tech
-    #- here was re-derived for gamma 200 and its metal rules differ from
-    #- the proven tech_sky130A, which is the first place to look.
+    #- 1 DRC error is left, met3.1, metal3 width under 0.3 um. Located:
+    #- magic puts it at a 26 unit ledge of bare trunk. A cut's pads sit
+    #- centred on the cut instance's origin, but
+    #- Route._instantiate_cut_on_rect_x places that origin on the trunk's
+    #- x1, so a pad wider than the trunk hangs off one side. Here the trunk
+    #- is 60 units and its pad 68, landing at x 1690..1758 against a trunk
+    #- at 1724..1784, and the 1758..1784 remainder is 0.13 um of trunk with
+    #- no pad over it.
+    #-
+    #- Not fixed, because the obvious repairs make it worse rather than
+    #- better and it wants someone with the cut geometry in their head.
+    #- Centring the pad on the trunk trades met3.1 for a via2.1a width
+    #- error, the cut lands off grid. Aligning the pad's left edge to the
+    #- trunk's left edge gives two errors as well. The likely real fix is
+    #- for the trunk to take the width of the pad that will land on it,
+    #- rather than the layer's minimum width, so there is never a ledge.
