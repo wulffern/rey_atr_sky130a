@@ -53,26 +53,30 @@ def beforeRoute(layout):
     #- Power rings only. cicpy's M1 is magic locali, which is where these
     #- cells put every pin, so the rings go on M2 -- the first layer the
     #- cells leave empty. That much is clean.
-    layout.addRouteRing("M2", "VDD_1V8", "t", widthmult=3, spacemult=2)
-    layout.addRouteRing("M2", "VSS", "b", widthmult=3, spacemult=2)
+    layout.addRouteRing("M1", "VDD_1V8", "t", widthmult=3, spacemult=2)
+    layout.addRouteRing("M1", "VSS", "b", widthmult=3, spacemult=2)
 
-    layout.addPowerStrap("VDD_1V8", "", "top", align="right")
-    layout.addPowerStrap("VSS", "", "bottom", align="right")
+    layout.addPowerGuardConnection("VDD_1V8")
+    layout.addPowerGuardConnection("VSS")
 
-    #- addPowerConnection is not used, it shorts a whole row here. It
-    #- copies the pin's own rectangle and stretches it to the ring on the
-    #- pin's layer, with the via up at the ring, so a VSS strap from the
-    #- upper device's source runs down through the lower device's drain and
-    #- gate. Same mechanism that shorted the VCP ladder in LELOTEMP_OTA,
-    #- different layer. Its geometry cannot be changed, every JNWATR design
-    #- depends on it, so addPowerStrap above is the corrected version:
-    #- strap on the ring's layer, via at the pin, one routing width rather
-    #- than the full width of the pin, and aligned to the far edge of its
-    #- own pin. All four matter. The pmos source pin is 1080 units wide and
-    #- overlaps the drain in x, so a centred strap clears every net but
-    #- still lands 0.13 um from the drain's via pad on the same layer,
-    #- which is met1.2. align="right" buys that clearance.
+    #- The power connection is local and there is no strap. Every device
+    #- here is ringed by its own tap, the source pin sits 0.96 um from the
+    #- guard column beside it on the same layer, and the guard is already
+    #- continuous through the stack and tied side to side by the tap cells.
+    #- So the supply reaches the device at the device's own row and nothing
+    #- runs the height of the column: M2 upward stays completely empty.
     #-
+    #- Neither of the other two is right for these cells.
+    #- addPowerConnection stretches the pin's own rectangle to the ring on
+    #- the pin's layer, which drags locali across every pin below it and
+    #- shorts a whole row; that is the same mechanism that shorted the VCP
+    #- ladder in LELOTEMP_OTA. addPowerStrap fixes the layer and the via but
+    #- still carries a rail up the column, and in LELOTEMP_OTAR that rail
+    #- lands on the drain of its own device, because REYATR's S and D pins
+    #- overlap in x. Neither problem exists if the supply never travels.
+    #-
+    #- The 2 opens left are the guard network against the ring, one link
+    #- per guard column rather than one per device. Not written yet.
     #- Signals then route. VBN has pins in both rows and in every column,
     #- the shape that could not be routed at all on the JNWATR cells, where
     #- M2 is full of the cells' own rails so a trunk crossing a column
