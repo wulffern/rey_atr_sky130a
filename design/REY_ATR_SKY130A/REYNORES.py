@@ -58,6 +58,10 @@ def beforeRoute(layout):
 
     layout.addPowerGuardConnection("VDD_1V8")
     layout.addPowerGuardConnection("VSS")
+    #- one link per guard column out to the ring, taken from the body pin
+    #- so the strap runs up inside the guard and crosses nothing
+    layout.addPowerStrap("VDD_1V8", "", "top", terminals=("B",))
+    layout.addPowerStrap("VSS", "", "bottom", terminals=("B",))
 
     #- The power connection is local and there is no strap. Every device
     #- here is ringed by its own tap, the source pin sits 0.96 um from the

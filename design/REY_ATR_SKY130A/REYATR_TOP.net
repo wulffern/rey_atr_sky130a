@@ -1,0 +1,32 @@
+ Netlist File
+ REYATR_TOP
+ P11
+x11/P
+
+ N11
+x11/N
+
+ B
+x11/B
+x12/B
+x13/B
+x14/B
+
+ P12
+x12/P
+
+ N12
+x12/N
+
+ P13
+x13/P
+
+ N13
+x13/N
+
+ P14
+x14/P
+
+ N14
+x14/N
+

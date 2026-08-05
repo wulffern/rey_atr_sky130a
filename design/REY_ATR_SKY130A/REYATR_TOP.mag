@@ -1,0 +1,52 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1785880800
+<< checkpaint >>
+rect 0 0 5696 43360
+use REYATR_NCH_2CTOP x1 
+transform 1 0 0 0 1 0
+box 0 0 3328 2560
+use REYATR_NCH_4CTOP x2 
+transform 1 0 0 0 1 2560
+box 0 2560 3328 5120
+use REYATR_NCH_6CTOP x3 
+transform 1 0 0 0 1 5120
+box 0 5120 3328 7680
+use REYATR_NCH_8CTOP x4 
+transform 1 0 0 0 1 7680
+box 0 7680 3328 10240
+use REYATR_NCH_12CTOP x5 
+transform 1 0 0 0 1 10240
+box 0 10240 3328 12800
+use REYATR_PCH_2CTOP x6 
+transform 1 0 0 0 1 13600
+box 0 13600 3328 16160
+use REYATR_PCH_4CTOP x7 
+transform 1 0 0 0 1 16160
+box 0 16160 3328 18720
+use REYATR_PCH_6CTOP x8 
+transform 1 0 0 0 1 18720
+box 0 18720 3328 21280
+use REYATR_PCH_8CTOP x9 
+transform 1 0 0 0 1 21280
+box 0 21280 3328 23840
+use REYATR_PCH_12CTOP x10 
+transform 1 0 0 0 1 23840
+box 0 23840 3328 26400
+use REYATR_RPPO2_TOP x11 
+transform 1 0 0 0 1 27200
+box 0 27200 1664 30640
+use REYATR_RPPO4_TOP x12 
+transform 1 0 0 0 1 31440
+box 0 31440 2240 34880
+use REYATR_RPPO8_TOP x13 
+transform 1 0 0 0 1 35680
+box 0 35680 3392 39120
+use REYATR_RPPO16_TOP x14 
+transform 1 0 0 0 1 39920
+box 0 39920 5696 43360
+<< labels >>
+<< properties >>
+string FIXED_BBOX 0 0 5696 43360
+<< end >>
