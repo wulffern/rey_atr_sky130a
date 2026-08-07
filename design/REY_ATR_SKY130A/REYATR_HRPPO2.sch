@@ -1,0 +1,18 @@
+v {xschem version=3.0.0 file_version=1.2 }
+G {}
+K {}
+V {}
+S {}
+E {}
+C {devices/iopin.sym} 0 0 0 0 {name=p0 lab=P0}
+C {devices/iopin.sym} 0 20 0 0 {name=p1 lab=N0}
+C {devices/iopin.sym} 0 40 0 0 {name=p2 lab=B}
+C {REY_ATR_SKY130A/REYATR_RES_36CTAPBOT.sym} 400 0 0 0 {name=XXA1}
+C {REY_ATR_SKY130A/REYATR_RES_36C2F0.sym} 400 120.0 0 0 {name=XXA2}
+N 360.0 120.0 380.0 120.0 {lab=N0}
+C {devices/lab_pin.sym} 360.0 120.0 0 0 {name=l0 sig_type=std_logic lab=N0 }
+N 360.0 140.0 380.0 140.0 {lab=P0}
+C {devices/lab_pin.sym} 360.0 140.0 0 0 {name=l1 sig_type=std_logic lab=P0 }
+N 360.0 160.0 380.0 160.0 {lab=B}
+C {devices/lab_pin.sym} 360.0 160.0 0 0 {name=l2 sig_type=std_logic lab=B }
+C {REY_ATR_SKY130A/REYATR_RES_36CTAPTOP.sym} 400 280.0 0 0 {name=XXA3}

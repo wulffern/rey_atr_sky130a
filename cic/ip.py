@@ -11,6 +11,7 @@ generation time so every variant ends up at the same target width
 replacements for one another at the parent level.
 """
 import json
+from fractions import Fraction
 import os
 
 CIC_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -393,33 +394,80 @@ RES_ROWS = 11
 GUARD_W = 3  # guard ring width, in grid units, passed to addGuard
 
 
-def _res_cell_cols(N):
-    return 4 * N + 5
+#- Columns between neighbouring poly lines. The stripe WIDTH is fixed
+#- at one column (0.36) and sets R_unit; this is only the space between
+#- stripes, so it can move without touching the resistance. 4 was the
+#- original everywhere. RES4 uses 3: at 4 its box is 7.200 and a framed
+#- cell needs 7.200 + 2 x 0.96 = 9.120, which overflows an 8.000 column
+#- by 1.120 and forces the frame to two columns -- doubling the width
+#- for double the units and buying exactly nothing (83.2 um2/unit
+#- either way, measured). At 3 the box is 5.400, the frame is one
+#- column with 1.300 walls, and four units cost 41.6 um2/unit.
+#- The gap goes 1.08 -> 0.72, which merges the RPM marker MORE easily
+#- than before (rpm.1 is met by the markers merging across the gap) and
+#- is far above any poly spacing rule.
+RES_PITCH = 4
 
 
-def _stripe_cols(N):
-    return [4 + 4 * i for i in range(N)]
+#- Two ways to lay the pitch axis out.
+#-
+#- "tile" is the standalone cell: an edge dummy at each end, so the
+#-        outermost real stripe sees poly on both sides and the cell can
+#-        stand on its own. cols = (N+1)P+1, stripes at P, 2P .. NP.
+#-
+#- "row"  is the stackable one, and it is the transistor's own trick.
+#-        A pattern column straddles the box edge -- measured, RES2's
+#-        poly runs -0.180..4.500 around a 0..4.320 box -- so whatever
+#-        sits in column 0 of one cell COINCIDES with column cols-1 of
+#-        the cell below it. Put the stripes at half-pitch offsets and
+#-        leave those two straddling columns empty, and the pitch runs
+#-        unbroken through the seam: the last stripe is P/2 below the
+#-        boundary and the next cell's first is P/2 above it. No edge
+#-        dummy is needed at an internal seam because the neighbour IS
+#-        the neighbouring stripe -- exactly why a transistor row needs
+#-        no dummy against the row above. cols = NP+1, stripes at
+#-        P/2, 3P/2 .. Only the two ENDS of a column need dummies, and
+#-        those belong to the cap, not to every row.
+#-
+#- The half-pitch offset needs P even, so a stackable row is at pitch 4
+#- (gap 1.08, the pitch RES2 is already proven clean at) and not at 3.
+def _res_cell_cols(N, P=None, form="tile"):
+    P = RES_PITCH if P is None else P
+    return (N * P + 1) if form == "row" else (N + 1) * P + 1
 
 
-def _inner_range(N):
-    cols = _res_cell_cols(N)
+def _stripe_cols(N, P=None, form="tile"):
+    P = RES_PITCH if P is None else P
+    if form == "row":
+        if P % 2:
+            raise ValueError(f"a stackable row needs an even pitch, got {P}")
+        return [P // 2 + P * i for i in range(N)]
+    return [P * (i + 1) for i in range(N)]
+
+
+def _inner_range(N, P=None):
+    cols = _res_cell_cols(N, P)
     return 0, cols - 1  # inner_start (left DMYPO) .. inner_end (right DMYPO)
 
 
-def _por_rows(N):
-    cols = _res_cell_cols(N)
+def _por_rows(N, P=None, form="tile"):
+    cols = _res_cell_cols(N, P, form)
     rows = ["-" * cols, "-" * cols]
     for _ in range(RES_ROWS - 2):
         row = ["-"] * cols
-        for sc in _stripe_cols(N):
+        for sc in _stripe_cols(N, P, form):
             row[sc] = "X"
         rows.append("".join(row))
     return rows
 
 
-def _dmypo_rows(N):
-    cols = _res_cell_cols(N)
-    left, right = _inner_range(N)
+def _dmypo_rows(N, P=None, form="tile"):
+    cols = _res_cell_cols(N, P, form)
+    #- a stackable row carries no edge dummy: its neighbour above and
+    #- below IS a stripe. The dummies belong to the column caps.
+    if form == "row":
+        return ["-" * cols] * RES_ROWS
+    left, right = _inner_range(N, P)
     rows = ["-" * cols, "-" * cols]
     for _ in range(RES_ROWS - 2):
         row = ["-"] * cols
@@ -429,22 +477,24 @@ def _dmypo_rows(N):
     return rows
 
 
-def _cpoxr_rows(N):
-    cols = _res_cell_cols(N)
+def _cpoxr_rows(N, P=None, form="tile"):
+    cols = _res_cell_cols(N, P, form)
     rows = []
     for r in range(RES_ROWS):
         row = ["-"] * cols
         if r in (2, 3, RES_ROWS - 2, RES_ROWS - 1):
-            for sc in _stripe_cols(N):
+            for sc in _stripe_cols(N, P, form):
                 row[sc] = "X"
         rows.append("".join(row))
     return rows
 
 
-def _m1_rows(N, mode):
-    cols = _res_cell_cols(N)
-    sc = _stripe_cols(N)
-    inner_start, inner_end = _inner_range(N)
+def _m1_rows(N, mode, P=None, form="tile"):
+    cols = _res_cell_cols(N, P, form)
+    sc = _stripe_cols(N, P, form)
+    #- mode "S" indexes stripes only, never the dummies, so it is the
+    #- one that works unchanged in row form
+    inner_start, inner_end = (0, cols - 1) if form == "row" else _inner_range(N, P)
     rows = []
     for r in range(RES_ROWS):
         row = ["-"] * cols
@@ -614,7 +664,7 @@ def _build_framed(name, units):
     return cell
 
 
-def _build_resistor(name, N, mode):
+def _build_resistor(name, N, mode, P=None, form="tile"):
     return {
         "name": name,
         "class": "Gds::GdsPatternHighResistor",
@@ -658,12 +708,157 @@ def _build_resistor(name, N, mode):
             ]
         },
         "fillCoordinatesFromStrings": [
-            ["POR"]   + _por_rows(N),
-            ["DMYPO"] + _dmypo_rows(N),
-            ["CPOXR"] + _cpoxr_rows(N),
-            ["M1"]    + _m1_rows(N, mode),
+            ["POR"]   + _por_rows(N, P, form),
+            ["DMYPO"] + _dmypo_rows(N, P, form),
+            ["CPOXR"] + _cpoxr_rows(N, P, form),
+            ["M1"]    + _m1_rows(N, mode, P, form),
         ],
     }
+
+
+#- ---------------------------------------------------------------
+#- The horizontal resistor: the same cell, transposed.
+#-
+#- Drawn vertically the stripe PITCH is horizontal (0.36 per stripe, so
+#- unit count grows the width) and the stripe LENGTH is vertical. That
+#- puts the growth axis on the coarser of the two: a frame is 8.000 wide
+#- (one 11C column) but only 4.000 per device row, so units are cheaper
+#- to add vertically than horizontally.
+#-
+#- Turning the cell 90 degrees swaps them. It is a true transpose, not a
+#- redraw: the pattern strings are transposed and the two grid
+#- multipliers exchanged, so every dimension in the cell is preserved
+#- exactly and R_unit cannot move.
+#-
+#-      vertical            horizontal
+#-      col 0.32 x 1.125 = 0.360   ->  row 0.40 x 0.9   = 0.360   (W)
+#-      row 0.40 x 3     = 1.200   ->  col 0.32 x 3.75  = 1.200   (L)
+#-
+#- Both multipliers are doubles in ciccreator (patterntile.h:329), so
+#- 0.9 and 3.75 are legal; 0.9 x 0.4 and 3.75 x 0.32 are exact. The
+#- measured invariant this has to hold is ppolyres 10.800 x 0.360 -- 30
+#- squares -- read off REYATR_RES2.mag, and a transpose preserves it by
+#- construction rather than by arithmetic.
+#-
+#- The enclosure rectangle transposes too. ciccreator takes "height" as
+#- the mirror of "width" (patterntile.cpp:759), so [0,2,"width",6]
+#- becomes [2,0,6,"height"].
+HRES_H_MULT = 3.75              # 0.32 x 3.75 = 1.200, the old row height
+HRES_V_MULT = 0.9               # 0.40 x 0.9  = 0.360, the old stripe pitch
+
+#- ---------------------------------------------------------------
+#- Landing a resistor row ON the transistor grid.
+#-
+#- A pure transpose keeps R_unit but leaves the row 2.880 tall, so a
+#- column of them only lands on the 0.4 placement unit every fifth row.
+#- Once the stripe WIDTH is allowed to move -- and only the width, the
+#- length axis is untouched -- the row can be made exactly one device
+#- row instead, and then a resistor column IS a transistor column.
+#-
+#- The row is N stripes at pitch P rows of height h, so N x P x h must
+#- be 4.000. Three things constrain the choice:
+#-   N even    an odd stripe count leaves a net current direction along
+#-             the poly and any gradient along it stops cancelling.
+#-             This is a matching property, not a dimensional one, so it
+#-             is not up for trade.
+#-   W >= 0.36 below that the poly resistor fails DRC.
+#-   h on grid h is verticalgrid x a double, so h is free, but keeping
+#-             the multiplier simple keeps the cell readable.
+#- N=4, P=2, h=0.500 is the fit: four units in a 4.000 row, W and gap
+#- both 0.500, multiplier 1.25. N=5/h=0.400 would give a multiplier of
+#- exactly 1 but an odd stripe count; N=8 needs W=0.250 and fails the
+#- width rule.
+#-
+#- The price is the stripe width, 0.360 -> 0.500, so a unit is 10.800 /
+#- 0.500 = 21.6 squares against the vertical family's 30. R_unit moves;
+#- the horizontal family is its own family, not a drop-in for RPPO*.
+#- The row sits on the DEVICE's own vertical grid: 11 rows of 0.400,
+#- box 4.000, which is what lets its guard be the transistor's guard
+#- verbatim -- including the contacts. Measured on REYATR_NCH_11C5F0,
+#- a device's ptapc is x -0.160..0.160, y 1.000..3.000 in five 0.400
+#- slices (rows 3..7). On the 0.500 grid this cell used to be on, that
+#- span is unreachable: it would need to start at row 2.5. The contacts
+#- then only partially overlapped the device's and DRC fired down the
+#- whole seam. On 0.400 they coincide exactly, by construction.
+#-
+#- The price is the pitch, and it decides the dummies. For a uniform
+#- array the pitch is 4.000/n and must be a multiple of 0.400, so n is
+#- 10, 5, 2 or 1. n=5 (pitch 0.800) leaves a 0.400 gap between a
+#- resistor and its neighbour and fails poly.9, which wants 0.48 from
+#- ppolyres to poly -- measured, 12 errors. n=2 (pitch 2.000) leaves
+#- 1.600 and is comfortably legal.
+#-
+#- So there are two stripes to a row and NO dummy inside it, which is
+#- how the transistors do it too: an interior device's neighbour is the
+#- next device, and only the two ENDS of a stack need dummies. Stacked,
+#- every stripe here sees another stripe at 2.000 on both sides through
+#- the seam; only the top and bottom of the whole column are exposed,
+#- and those are the caps' job, not every row's.
+HROW_ROWS = 11                  # BULK_WALL_ROWS: the device's row count
+HROW_LINE_ROWS = (1, 3, 5, 7, 9)
+HROW_PTAPC_ROWS = (3, 7)        # the device's own contact rows
+#- Four poly lines to a row; the middle two are the resistor, the outer
+#- two are dummies. Two in series is the smallest unit with no net
+#- current direction along the poly, and a dummy each side gives both
+#- real stripes the same flank.
+HROW_ACTIVE = (1, 2)            # the adjacent middle pair
+HROW_V_MULT = 1                 # the base 0.400 grid, same as a device
+HROW_H_UM = 4.0                 # what the row must come out at
+
+#- The frame around a horizontal row has to hold the stripe LENGTH, and
+#- the length is what a transpose put on the wide axis: the row draws
+#- 14.080 across. A frame is (14 + C) x 0.32 and lands on the 0.4
+#- placement unit only when (14 + C) is a multiple of five, and it must
+#- clear the drawn cell by the 0.680 a device column leaves between its
+#- drawn edge and its box -- measured, RES4 draws 6.640 inside an 8.000
+#- frame. So the frame must be at least 14.080 + 2 x 0.680 = 15.440,
+#- and C = 36 (50 x 0.32 = 16.000) is the first count that reaches it.
+#- C = 31 gives 14.400 and is too narrow.
+#-
+#- 36 is far past the devices' ceiling of 11, and that is fine: 11 is
+#- the ceiling because it is the widest DEVICE worth having, not a limit
+#- in expand_row. The tap and the wall are pattern cells and widen the
+#- same way at any count.
+HROW_FRAME_C = 36
+HROW_FRAME_W_UM = 16.0
+
+
+def _transpose(rows):
+    """Transpose a list of equal-length pattern strings."""
+    if not rows:
+        return rows
+    w = len(rows[0])
+    for r in rows:
+        if len(r) != w:
+            raise ValueError(f"ragged pattern: {w} vs {len(r)}")
+    return ["".join(r[c] for r in rows) for c in range(w)]
+
+
+def _build_hres(name, N, mode, P=None, form="tile", vmult=None):
+    """The vertical resistor, turned 90 degrees.
+
+    Built from the SAME row builders as _build_resistor and then
+    transposed, so the two cells can never drift apart: a change to a
+    stripe, a contact or a dummy lands in both.
+    """
+    cell = _build_resistor(name, N, mode, P, form)
+    cell["afterNew"] = {
+        "horizontalGridMultiplier": HRES_H_MULT,
+        "verticalGridMultiplier": HRES_V_MULT if vmult is None else vmult,
+    }
+    #- the OP window, transposed: rows 2..7 of the length axis become
+    #- columns 2..7 of it, and "width" becomes "height"
+    cell["beforePlace"] = {
+        "addEnclosuresByRectangle": [
+            ["PO", [2, 0, 6, "height"], ["OP"]],
+            ["PO", ["self"], ["PWT"]],
+        ]
+    }
+    cell["fillCoordinatesFromStrings"] = [
+        [entry[0]] + _transpose(entry[1:])
+        for entry in cell["fillCoordinatesFromStrings"]
+    ]
+    return cell
 
 
 def _build_wrapper(name, inner_cell):
@@ -739,7 +934,9 @@ def _build_wrapper(name, inner_cell):
 #- name because it is the one a design instantiates: it has the tap ring
 #- and can stand on its own. The bare core is RES*, following the split
 #- jnw_tr uses, and exists only to be wrapped.
-FRAMED_VARIANTS = [("RES4", "RPPO4", 4), ("RES2", "RPPO2", 2)]
+#- (bare, framed, units, stripe pitch in columns). RES4 is at 3 so
+#- its box is 5.400 and the frame is ONE column; see RES_PITCH.
+FRAMED_VARIANTS = [("RES4", "RPPO4", 4, 3), ("RES2", "RPPO2", 2, 4)]
 
 #- No series chain cell here, and on purpose. Stacking whole guarded
 #- tiles is the right way to build a bigger resistor -- each keeps its
@@ -764,18 +961,614 @@ FRAMED_VARIANTS = [("RES4", "RPPO4", 4), ("RES2", "RPPO2", 2)]
 #- beside device columns that are tall and narrow. A design that wants
 #- eight units stacks two RPPO4.
 
-def write_resistors():
+#- ---------------------------------------------------------------
+#- The unit resistor and its frame.
+#-
+#- RES2 is two stripes and two edge dummies: 4N+4 = 12 box columns of
+#- 0.36, so 4.320 x 12.000. The frame around it is 8.000 x 16.800 --
+#- exactly an 11C transistor column wide and three device rows tall
+#- (2.4 + 12.0 + 2.4), both on the 0.4 um placement unit, and it needs
+#- no tap width outside the existing 2..11 range.
+#-
+#- The frame is what buys the guard OVERHANG. A transistor's guard
+#- sticks out past its box, which is what makes two abutted columns
+#- merge their rings instead of merely touching; a resistor drawn at
+#- its own 0.36 pitch cannot do that, so it needed its own column and
+#- a gap. Inside the frame the ring reaches the box edge on all four
+#- sides, so the resistor column abuts a device column like any other.
+#-
+#- Getting there needs ONE thing addGuard cannot do on its own: it is
+#- isotropic. layoutcell.cpp:684 sets both xenc and yenc from
+#- verticalgrid, so one call cannot give the 1.84 wall the width wants
+#- and the 2.40 wall the height wants. The fix is not a container --
+#- it is to pad the bare cell's BOX before guarding it. A PR rectangle
+#- (number 0, datatype 20, no material -- it paints nothing) 0.56 um
+#- proud of the poly top and bottom takes the rect addGuard measures
+#- from 4.320 x 12.000 to 4.320 x 13.120, and one symmetric guard then
+#- lands both dimensions at once:
+#-      4.320 + 2 x 1.84 = 8.000     13.120 + 2 x 1.84 = 16.800
+#- Because the guard stays symmetric the resistor is centred by
+#- construction, with no instance offset to keep on the 5 nm grid.
+#-
+#- 1.84 is not reachable by centring the resistor in the frame any
+#- other way, and no change to the resistor's SIZE reaches it either:
+#- the box is 0.36c and the frame 0.32 columns, so centring needs
+#- 0.36c = 8.00 - 0.64m, i.e. c = 8 or 24 (mod 16) -- 2.88 um, which
+#- is one stripe and fails rpm.1, or 8.64 um, which is wider than the
+#- frame. Nothing in between. And the pitch cannot move to close the
+#- gap: on this cell the stripe pitch IS the stripe width, so 0.36 ->
+#- 0.40 drops R_unit 10% (shipped once, reverted in ca99334) and
+#- anything under 0.36 fails DRC.
+FRAME_W_UM = 8.0
+FRAME_H_UM = 16.8
+UNIT_UNITS = 2                  # stripes in the unit resistor
+GUARD_RING_UM = 0.8             # metal the ring adds outside addGuard's enclosure
+UM = 10000                      # cic works in 0.1 nm
+
+
+def _unit_frame_geometry():
+    """(guard multiplier, PR spacer rect) for the unit resistor's frame.
+
+    Derived, not tabulated, so the frame follows the cell if the stripe
+    count or the placement unit ever moves. Raises rather than rounding:
+    a wall that is not a whole number of 0.4 um verticalgrid steps would
+    silently land the frame off the placement unit.
+    """
+    #- exact arithmetic throughout: these are quarter-nanometre
+    #- quantities and binary floats do not represent 0.36 or 1.84, so a
+    #- float grid check fails on its own rounding rather than on a real
+    #- geometry error
+    F = Fraction
+    w = _res_cell_cols(UNIT_UNITS) - 1                  # box columns
+    res_w = w * F(32, 100) * F(1125, 1000)              # stripe pitch, um
+    res_h = (RES_ROWS - 1) * F(4, 10) * 3               # row height x rows, um
+
+    wall_x = (F(FRAME_W_UM).limit_denominator(1000) - res_w) / 2
+    enc = wall_x - F(GUARD_RING_UM).limit_denominator(1000)
+    mult = enc / F(4, 10)                               # addGuard: enc = verticalgrid * mult
+
+    #- the height the guard needs to measure from, and the pad that gets
+    #- it there. The pad is what the PR rectangle exists for.
+    inner_h = F(FRAME_H_UM).limit_denominator(1000) - 2 * wall_x
+    pad = (inner_h - res_h) / 2
+    if pad < 0:
+        raise ValueError(f"frame {FRAME_H_UM} too short for a {res_h} resistor")
+    #- everything must land on the 5 nm database grid
+    for label, v in (("wall", wall_x), ("enc", enc), ("pad", pad)):
+        if (v * 2000).denominator != 1:
+            raise ValueError(f"{label} {float(v)} um is off the 5 nm grid")
+    spacer = ["PR", 0, -int(pad * UM), int(res_w * UM), int(inner_h * UM), ""]
+    return float(mult), spacer
+
+
+#- The frame's side walls are the transistor's B section and nothing
+#- else. addGuard cannot draw them: it insets its ring from the rect it
+#- measures, so its M1 stops 0.08 short of the box while a device's
+#- reaches 0.48 PAST it -- measured, NCH_11C5F0 ptap and locali both run
+#- -0.480 .. 8.480 against an 8.000 box. Two abutted devices therefore
+#- interpenetrate by 0.96 and become one ring; an addGuard ring can only
+#- ever touch, and two of them stand 0.16 apart, under the 0.17 li.3
+#- minimum. That was the whole "touch, never merge" problem, and moving
+#- it from the resistor's 0.36 pitch to the frame's 0.32 did not fix it.
+#-
+#- So the wall is built from BULKN's own edge columns at the device's
+#- own offsets -- xoffset -1.5, widthoffset -2 -- which is what produces
+#- the overhang. Nothing here is a new number: the 3-column PTAP/M1 run,
+#- the PTAPC at column 1, and the PWT enclosure are the device's, and
+#- the wall inherits the overhang by construction rather than by being
+#- told what it should be.
+BULK_WALL_ROWS = 11             # BULKN's row count, one device row tall
+#- 11C, because 11C is 8.000 um -- the frame has to be exactly as wide
+#- as the device column it abuts, and 11 is the contact count that puts
+#- a device on the placement unit.
+_UNIT_WALL_C = 11
+#- device rows of wall between the two taps. 4, not the 3 the outline
+#- was first drawn for -- see _build_unit_wrapper for the measurement
+#- that forced it.
+_UNIT_WALL_ROWS = 4
+TAP_H_UM = 2.4
+DEV_H_UM = 4.0
+
+
+def _FRAME_H():
+    return 2 * TAP_H_UM + _UNIT_WALL_ROWS * DEV_H_UM
+
+
+def build_bulk_wall(name, c):
+    """One device row of a transistor's bulk ring, with no transistor in it.
+
+    The middle is left empty for the resistor to sit in. Widths go
+    through expand_row, the same path the devices and their taps take,
+    so an 11C wall is exactly as wide as an 11C device.
+    """
+    edge = "xxx" + "-" * (BASE_WIDTH - 6) + "xxx"
+    blank = "-" * BASE_WIDTH
+    #- PTAPC where BULKN puts it: column 1 and its mirror, on the rows
+    #- that carry contacts rather than every row
+    con = "-x" + "-" * (BASE_WIDTH - 4) + "x-"
+    ptapc = [con if 3 <= r <= 7 else blank for r in range(BULK_WALL_ROWS)]
+
+    layers = [
+        expand_layer(["PTAP"]  + [edge] * BULK_WALL_ROWS, c, c),
+        expand_layer(["M1"]    + [edge] * BULK_WALL_ROWS, c, c),
+        expand_layer(["PTAPC"] + ptapc, c, c),
+    ]
+    _mark_body_port(layers)
+    return {
+        "name": name,
+        "class": "cIcCore::PatternTile",
+        "abstract": 0,
+        #- the device's offsets verbatim; these are the overhang
+        "yoffset": -0.5,
+        "xoffset": -1.5,
+        "widthoffset": -2,
+        "beforePlace": {"addEnclosuresByRectangle": [["PTAP", ["self"], ["PWT"]]]},
+        "fillCoordinatesFromStrings": layers,
+    }
+
+
+def _build_unit_wrapper(name, inner_cell, units, pitch):
+    """The unit resistor's frame: PR spacer, then one symmetric guard.
+
+    Unlike _build_wrapper this does not take a guard width in grid
+    units -- the width is solved from the target outline so the frame
+    stays 8.000 x 16.800 whatever the cell inside it measures.
+    """
+    #- The frame is the device column's own bulk ring, reassembled: the
+    #- 11C tap cells cap it top and bottom, three wall rows carry the
+    #- sides. Every piece is a device piece at the device's width, so
+    #- the frame merges with a device column because it IS one, minus
+    #- the transistors.
+    #-
+    #-   NCH_11CTAPBOT   2.400
+    #-   RESWALL x 3    12.000   the resistor sits in the hole
+    #-   NCH_11CTAPTOP   2.400
+    #-                  ------
+    #-                  16.800
+    #-
+    #- One name prefix for every instance, and that is load bearing.
+    #- ciccreator takes the placement group from the leading non digit
+    #- run of the instance name (subcktinstance.cpp:24), so XA1..XA6
+    #- stack in one column while XR1/XM1 would start a second one
+    #- beside it -- which is exactly what happened the first time.
+    wall = f"{_UNIT_WALL_C}CWALL"
+    tap_bot = tap_name("N", _UNIT_WALL_C, is_top=False)
+    tap_top = tap_name("N", _UNIT_WALL_C, is_top=True)
+    walls = [f"XA{i + 2} {wall}" for i in range(_UNIT_WALL_ROWS)]
+    #- the resistor's box is 12.000 but it DRAWS 14.080: the OP and PWT
+    #- enclosures stand 1.04 proud of the poly at each end. A real
+    #- device tap fills 2.0 of its 2.4 (ptap 0.60..2.60), so a three row
+    #- frame leaves 11.60 of clear height for a 14.08 cell and the poly
+    #- lands in the tap's diffusion -- measured, 4 x poly.5 at y 1.745
+    #- and, through that same contact, N and P shorted together. Four
+    #- rows is the first height that fits, and it is still on the unit
+    #- and still exactly a device column: 2.4 + 4 x 4.0 + 2.4.
+    res_y = (_FRAME_H() - 12.0) / 2
+    yoff = round((res_y - _FRAME_H()) / 0.4)
+    #- centre the resistor in the frame. Derived from the cell that is
+    #- actually inside, not tabulated: RES2 is 4.320 and wants 5.75
+    #- columns, RES4 at pitch 3 is 5.400 and wants 4.0625. xoffset is a
+    #- float times horizontalgrid, so a fraction of a column is exact
+    #- so long as it lands on 5 nm -- both do (368/64 and 260/64).
+    F = Fraction
+    res_w = _res_cell_cols(units, pitch) - 1
+    res_w = res_w * F(36, 100)
+    xoff = (F(FRAME_W_UM).limit_denominator(1000) - res_w) / 2 / F(32, 100)
+    if (xoff * 64).denominator != 1:
+        raise ValueError(f"xoffset {float(xoff)} columns is off the 5 nm grid")
+    wall = (F(FRAME_W_UM).limit_denominator(1000) - res_w) / 2
+    if wall < F(96, 100):
+        raise ValueError(
+            f"{float(res_w)} wide resistor leaves a {float(wall)} wall, "
+            f"under the 0.96 a device ring needs")
+    xoff = float(xoff)
+    #- the resistor is placed, not guarded around: 1.84 um in from the
+    #- left wall centres 4.32 in 8.00 exactly. xoffset is a float times
+    #- horizontalgrid (layoutcell.py:1258), so 5.75 columns is 1.84 um
+    #- on the nose and lands on the 5 nm grid; it does not have to be a
+    #- whole column. Vertically the cursor is at the top of the frame
+    #- when the resistor is placed, so it comes back down by 36 steps
+    #- of 0.4 to sit on the bottom tap.
+    return {
+        "name": name,
+        "class": "Layout::LayoutDigitalCell",
+        "boundaryIgnoreRouting": 0,
+        "composite": 1,
+        "meta": {"symbol": "cic/res"},
+        "spice": [
+            f".subckt {name} P N B",
+            f"XA1 {tap_bot}",
+            *walls,
+            f"XA{_UNIT_WALL_ROWS + 2} {tap_top}",
+            f"XA{_UNIT_WALL_ROWS + 3} N P B {inner_cell} "
+            f"xoffset={xoff} yoffset={yoff}",
+            ".ends",
+        ],
+        "afterRoute": {"addPortOnRects": [["P", "M1"], ["N", "M1"]]},
+        "afterPaint": {"resetOrigin": 1},
+    }
+
+
+def write_resistors(abstract_cells=None):
     cells = []
+    #- the frame's side wall, ahead of anything that instantiates it
+    cells.append(build_bulk_wall(f"{_UNIT_WALL_C}CWALL", _UNIT_WALL_C))
     # 1. Resistor cells
-    for bare, top, units in FRAMED_VARIANTS:
-        cells.append(_build_framed(bare, units))
-        cells.append(_build_wrapper(top, bare))
+    #- Both variants are real cells now -- RES2 two stripes, RES4 four --
+    #- each in its own one column frame. The old shared four stripe
+    #- outline with idle stripes is gone: a value is a stripe count, not
+    #- a wiring option on one footprint.
+    for bare, top, units, pitch in FRAMED_VARIANTS:
+        cells.append(_build_resistor(bare, units, "S", pitch))
+        cells.append(_build_unit_wrapper(top, bare, units, pitch))
+    #- the row must be exactly a device row, its stripes must be legal
+    #- and its pitch must survive an abutted seam. Checked, not assumed:
+    #- every one of these has been violated at some point in getting
+    #- here, and each time it was silent.
+    h = HROW_V_MULT * GRID_UM
+    row_h = (HROW_ROWS - 1) * h
+    if abs(row_h - HROW_H_UM) > 1e-9:
+        raise ValueError(
+            f"resistor row is {row_h} um, not the {HROW_H_UM} device row")
+    if len(HROW_ACTIVE) % 2:
+        raise ValueError("an odd active count leaves a net current direction")
+    if h < 0.36:
+        raise ValueError(f"stripe width {h} under the 0.36 minimum")
+    lp = [b - a for a, b in zip(HROW_LINE_ROWS, HROW_LINE_ROWS[1:])]
+    seam = HROW_LINE_ROWS[0] + (HROW_ROWS - 1) - HROW_LINE_ROWS[-1]
+    if len(set(lp)) != 1 or seam != lp[0]:
+        raise ValueError(
+            f"poly pitch {lp} breaks at the seam ({seam}) -- stacked rows "
+            f"would not present a uniform array")
+    if abstract_cells is not None:
+        cells.extend(_build_hrow_frame(abstract_cells))
+    cells.extend(_build_abut_tests())
     with open(RES_OUT_PATH, "w") as f:
         json.dump({"cells": cells}, f, indent=2)
 
 
+#- Column layout of the unified row, 50 base columns (36C = 16.000):
+#-   0..2    ring edge: PTAP + M1, PTAPC at column 1
+#-   8..15   left contact / strap band
+#-   16..33  bare stripe
+#-   34..41  right contact / strap band
+#-   47..49  ring edge, mirrored
+#- The stripe spans 8..41, so L = 34 x 0.32 = 10.880 -- within a whisker
+#- of the vertical family's 10.800, which is not required but keeps the
+#- two comparable. A contact band is 8 x 0.32 = 2.56, over the 2.0 um
+#- licon.1c length. The straps stay 5 columns clear of the ring, so B
+#- never comes near the resistor's M1.
+#- The OP rectangle is a MEASUREMENT, not geometry -- OP has an empty
+#- alias so it paints nothing, and PatternHighResistor reads the
+#- resistor's SPICE length off it. Two constants turn "the length we
+#- want" into a window:
+#-   the enclosure grows the rectangle by a fixed 5 columns (1.60 um)
+#-   before the length is read. Measured: an 18 column window reports
+#-   7.36, which is 23 columns.
+#-   magic extracts the body between the LICON edges, half a licon
+#-   enclosure (0.08) past the contact band at each end.
+#- Setting the window from the length, rather than reading a length off
+#- whatever window looked reasonable, is what makes the netlist agree
+#- with the extractor: before this the CDL said 12.48 against magic's
+#- 5.92, a 71% property error.
+HROW_OP_GROWTH_COLS = 5
+HROW_LICON_INSET_UM = 0.08
+HROW_RING = 3                   # ring edge columns each side
+#- Stretched, and centred. The ring occupies columns 0..2 and 50..52,
+#- so 3..49 is free; the poly used to sit at 8..41, which is neither
+#- centred (it left 5 columns one side and 8 the other) nor as long as
+#- it could be. 6..46 is symmetric about column 26 and leaves 3 columns
+#- of clearance to each ring, comfortably over the 0.48 poly.9 needs.
+#- Length is what buys area here: the contact bands are fixed overhead,
+#- so every column added to the body is free resistance.
+HROW_C0, HROW_C1 = 6, 13        # left contact band
+HROW_C2, HROW_C3 = 39, 46       # right contact band
+
+
+def _hrow_op_cols():
+    """Width of the OP measurement window, in pattern columns.
+
+    Solved from the length magic will extract, so the two agree. Raises
+    rather than rounding: a window off the 5 nm grid would move the
+    netlist's resistance silently.
+    """
+    F = Fraction
+    col = F(32, 100)
+    gap = (HROW_C2 - HROW_C1 - 1) * col                  # poly between bands
+    length = gap + 2 * F(HROW_LICON_INSET_UM).limit_denominator(1000)
+    cols = length / col - HROW_OP_GROWTH_COLS
+    if (cols * col * 2000).denominator != 1:
+        raise ValueError(f"OP window {float(cols)} columns is off the 5 nm grid")
+    return float(cols)
+
+
+def _build_hrow_unified(name):
+    """A resistor row that carries its own guard, so it stacks like a device.
+
+    The offsets are gone, and that is the point. A transistor column is
+    tap, device, device, ..., tap with no instance offsets anywhere,
+    because every device cell carries its own slice of the bulk ring at
+    its own edges. This cell does the same: the ring columns and the
+    resistor stripes are ONE pattern, so a resistor column is written
+    exactly like a transistor column and the placer needs no help.
+
+    Getting there means putting both on one grid:
+      horizontal  multiplier 1, the base 0.32 column, so the cell is 50
+                  columns = 16.000 = 36C, the same width the ring cells
+                  come out at.
+      vertical    multiplier 1.25, a 0.500 row, so 9 rows is a 4.000
+                  device row AND the stripe width and gap are both
+                  0.500 with the pitch uniform through an abutted seam.
+
+    Four poly lines, of which the middle TWO are the resistor and the
+    outer two are dummies. Two in series is the smallest honest unit:
+    the current goes down one stripe and back up the next, so any
+    gradient along the poly cancels, which a single stripe cannot do.
+    The dummies sit on the outside, one each side, so both real stripes
+    see poly at the same pitch on both flanks -- and because the rows
+    abut, a dummy at the top of one row pairs with the dummy at the
+    bottom of the next, leaving the array uniform all the way up.
+    """
+    W = 17 + HROW_FRAME_C               # 53 columns, as expand_row produces
+    rows = HROW_ROWS                    # 11, the device's own row count
+    line_rows = list(HROW_LINE_ROWS)
+    active = [line_rows[i] for i in HROW_ACTIVE]
+    dummy = [r for r in line_rows if r not in active]
+
+    def blank():
+        return ["-"] * W
+
+    def ring(row, ch="x"):
+        for c in range(HROW_RING):
+            row[c] = ch
+            row[W - 1 - c] = ch
+        return row
+
+    def band(row, a, b, ch="X"):
+        for c in range(a, b + 1):
+            row[c] = ch
+        return row
+
+    ptap, m1, ptapc, por, cpoxr, dmypo = [], [], [], [], [], []
+    for r in range(rows):
+        #- the ring runs on EVERY row, including the two that straddle
+        #- the seam, or an abutted column would have a broken guard
+        ptap.append("".join(ring(blank())))
+        #- The device's contact rows, verbatim: columns 1 and W-2 on
+        #- rows 3..7. On this grid that is x -0.160..0.160, y
+        #- 1.000..3.000 -- identical to REYATR_NCH_11C5F0's, so an
+        #- abutted device's contact and this one COINCIDE rather than
+        #- partially overlap, which is the only way the rule allows two
+        #- subcells to share a contact column.
+        lo, hi = HROW_PTAPC_ROWS
+        ptapc.append("".join(
+            [("x" if c in (1, W - 2) else "-") for c in range(W)]
+            if lo <= r <= hi else blank()))
+        pr, cp, dm = blank(), blank(), blank()
+        mr = ring(blank())
+        if r in active:
+            i = active.index(r)
+            band(pr, HROW_C0, HROW_C3)
+            band(cp, HROW_C0, HROW_C1)
+            band(cp, HROW_C2, HROW_C3)
+            band(mr, HROW_C0, HROW_C1)
+            band(mr, HROW_C2, HROW_C3)
+            mr[HROW_C0] = "N" if i == 0 else "P"
+        elif r in dummy:
+            #- The dummies are ppolyres, not plain poly, and that is
+            #- what makes the 0.800 pitch legal: poly.9 is a spacing
+            #- from a poly RESISTOR to POLY, so a plain poly dummy
+            #- 0.400 away fires it (12 errors, measured) while another
+            #- resistor body does not. They also keep the RPM marker
+            #- merged across the array -- rpm.1 wants 1.27 and the
+            #- marker only reaches it by bloating over the gaps, which
+            #- a 2.000 pitch is too wide for (12 errors the other way).
+            #- On DMYPOR, not POR. Both alias to magic's ppolyres, so
+            #- the geometry is identical, but PatternHighResistor counts
+            #- a finger for every layer whose name starts with "PO"
+            #- (patternhighresistor.cpp:44) -- on POR the three dummies
+            #- inflated nf to 5 and the CDL claimed five series
+            #- resistors against the layout's two, an 85% property
+            #- error. No contact and no metal, so nothing extracts.
+            band(dm, HROW_C0, HROW_C3)
+        elif active and min(active) < r < max(active):
+            #- the link: the far end of the pair, shorted so the current
+            #- comes back up the second stripe
+            band(mr, HROW_C2, HROW_C3)
+        por.append("".join(pr))
+        cpoxr.append("".join(cp))
+        dmypo.append("".join(dm))
+        m1.append("".join(mr))
+
+    layers = [["PTAP"] + ptap, ["M1"] + m1, ["PTAPC"] + ptapc,
+              ["POR"] + por, ["CPOXR"] + cpoxr, ["DMYPOR"] + dmypo]
+    #- Mark B on the RING, explicitly. _mark_body_port cannot be used
+    #- here: it takes the fullest M1 row and marks its middle column,
+    #- which is right for a tap cell whose M1 is one full width strap
+    #- and wrong for this one, whose M1 carries the resistor's straps
+    #- as well. It put B in the middle of the cell, on the link between
+    #- the two stripes -- so the extracted netlist came out as
+    #-   X0 N B bulk / X1 P B bulk
+    #- with B as the series mid-node and the guard left unnamed. One
+    #- ring column is all that needs naming, but it has to be a ring
+    #- column. Row 2 carries no poly, so nothing else is near it.
+    b_row, b_col = 2, 1
+    m1_rows = layers[1][1:]
+    if m1_rows[b_row][b_col] != "x":
+        raise ValueError(
+            f"M1 row {b_row} col {b_col} is {m1_rows[b_row][b_col]!r}, "
+            f"not the ring -- B would land on the wrong shape")
+    row = m1_rows[b_row]
+    layers[1][1 + b_row] = row[:b_col] + "B" + row[b_col + 1:]
+    return {
+        "name": name,
+        "class": "Gds::GdsPatternHighResistor",
+        "abstract": 0,
+        "polyWidthAdjust": 0,
+        #- the ring cells' own offsets, verbatim: this is what makes the
+        #- guard overhang its box and merge with the column beside it
+        "yoffset": -0.5,
+        "xoffset": -1.5,
+        "widthoffset": -2,
+        "afterNew": {
+            "horizontalGridMultiplier": 1,
+            "verticalGridMultiplier": HROW_V_MULT,
+            #- the stripes run across the cell, so the device has to be
+            #- measured on the other axis: a finger is a row, the width
+            #- is the row pitch and the length is the OP rectangle's
+            #- width. Without this a 2 stripe row nets out as 34 series
+            #- resistors of the column width -- the drawn length read
+            #- as a finger count. See patternhighresistor.cpp.
+            "transposed": 1,
+        },
+        #- The OP enclosure paints nothing -- OP has an empty alias in
+        #- sky130.tech, so it maps to no magic layer -- but it is NOT
+        #- decoration. PatternHighResistor::onPaintEnclosure reads the
+        #- resistor's SPICE length straight off this rectangle
+        #- (patternhighresistor.cpp:59), so dropping it costs the
+        #- netlist its dimensions: "KeyError: 'length'". It is a
+        #- measurement rectangle that happens to be invisible.
+        #-
+        #- The RPO/silicide block does not come from it. Magic derives
+        #- that from ppolyres itself, which is what POR maps to.
+        "beforePlace": {
+            "addEnclosuresByRectangle": [
+                ["PO", [HROW_C1 + 1, 0, _hrow_op_cols(), "height"], ["OP"]],
+                ["PTAP", ["self"], ["PWT"]],
+            ]
+        },
+        "fillCoordinatesFromStrings": layers,
+    }
+
+
+def _build_hrow_frame(abstract_cells):
+    """The horizontal row's frame: a 36C wall and tap, and a column.
+
+    Nothing new is drawn. The wall and the tap are the device's own
+    pieces at a wider contact count, so the ring overhangs its box by
+    the same amounts a device column's does and a resistor column abuts
+    a device column the way two device columns abut each other.
+
+    The column is the transistor column verbatim -- tap, N rows, tap --
+    with a resistor row in each wall row instead of a transistor.
+    """
+    C = HROW_FRAME_C
+    #- Named to the DEVICE width-class convention, and that is what
+    #- makes the design able to stack these the way it stacks
+    #- transistors. cicpy's addTaps derives the tap from the cell name
+    #- by replacing a trailing C<n>F<n> (cellgroup.py:1231), so a row
+    #- called RES_36C2F0 resolves to RES_36CTAPBOT / RES_36CTAPTOP with
+    #- no new code and no per-row taps. That is the whole point: the
+    #- library ships the bare row, the design caps the column ONCE --
+    #- exactly the split the transistors already use.
+    row_cell = f"RES_{C}C{len(HROW_ACTIVE)}F0"
+    tap_bot = f"RES_{C}CTAPBOT"
+    tap_top = f"RES_{C}CTAPTOP"
+    out = [
+        build_shared_tap("N", False, abstract_cells, tap_bot, C),
+        build_shared_tap("N", True, abstract_cells, tap_top, C),
+    ]
+
+    out.append(_build_hrow_unified(row_cell))
+
+    def column(name, rows):
+        """A resistor column, written exactly like a transistor column.
+
+        No offsets: tap, N rows, tap. The row carries its own ring, so
+        the placer stacks them the way it stacks devices.
+        """
+        res = [f"XA{i + 2} N{i} P{i} B {row_cell}" for i in range(rows)]
+        ports = " ".join(f"P{i} N{i}" for i in range(rows))
+        return {
+            "name": name,
+            "class": "Layout::LayoutDigitalCell",
+            #- 1, not 0. calcBoundingRect skips non-instance rects when
+            #- this is set (cell.cpp:455), and that is what keeps the
+            #- column 16.000 wide. Promoting B to a port adds a port
+            #- RECT on the ring, and the ring deliberately overhangs its
+            #- box by 0.480 a side -- with 0 the box swallowed that
+            #- overhang and came out 16.480, off the 0.4 placement unit,
+            #- which would have left a gap against any column abutted to
+            #- it. The three instances are all 16.000, so bounding from
+            #- instances alone is both correct and what abutment needs.
+            "boundaryIgnoreRouting": 1,
+            "composite": 1,
+            #- No "symbol": cic/res, deliberately. That symbol has three
+            #- pins called N, P and B; this cell has a P/N pair per row.
+            #- Forcing it wrote a schematic whose header and PININFO
+            #- disagreed -- ".subckt REYATR_HRPPO4 N P B" over
+            #- "*.PININFO P0:B N0:B B:B" -- and LVS read the header, so
+            #- the layout's real pins had nothing to match. Letting
+            #- cicpy build the symbol from the ports keeps them in step.
+            "spice": [
+                f".subckt {name} {ports} B",
+                f"XA1 {tap_bot}",
+                *res,
+                f"XA{rows + 2} {tap_top}",
+                ".ends",
+            ],
+            #- B too: the rows export it (the ring is marked in the
+            #- pattern), but a composite still has to promote it or the
+            #- column comes out with no body pin -- the "Could not find
+            #- B" the old frame never fixed.
+            "afterRoute": {"addPortOnRects": [[f"P{i}", "M1"] for i in range(rows)]
+                                           + [[f"N{i}", "M1"] for i in range(rows)]
+                                           + [["B", "M1"]]},
+            "afterPaint": {"resetOrigin": 1},
+        }
+
+    #- named by UNIT COUNT, like RPPO4 -- a row is HROW_ACTIVE units,
+    #- which is 2, so a 6 row column is HRPPO12. Deriving the name from
+    #- the row count rather than writing it down keeps them honest if
+    #- the active stripe count ever moves again.
+    per_row = len(HROW_ACTIVE)
+    for rows in (1, 4, 6):
+        out.append(column(f"HRPPO{rows * per_row}", rows))
+    return out
+
+
+def _build_abut_tests():
+    """The frame's reason to exist, as a check rather than a claim.
+
+    An 11C device column is 8.000 wide and the frame is 8.000 wide, so
+    the two stack with NO gap between them -- which is the whole point.
+    Every other resistor in this library needs a yoffset at the seam
+    because its ring sits inset and two rings land inside the 0.17 um
+    li.3 spacing. Here the ring reaches the box edge on all four sides
+    and the device's guard overhangs 0.200 into it, so the rings merge
+    the way two abutted device columns do. Resistor-on-resistor is in
+    the same cell for the same reason.
+    """
+    def tile(name, spice):
+        return {
+            "name": name,
+            "class": "Layout::LayoutDigitalCell",
+            "boundaryIgnoreRouting": 0,
+            "composite": 1,
+            "spice": spice,
+            "afterPaint": {"resetOrigin": 1},
+        }
+
+    return [
+        #- resistor on resistor: the seam this frame is meant to close
+        tile("RESABUTR", [
+            ".subckt RESABUTR P1 N1 P2 N2 B",
+            "XR1 P1 N1 B RPPO2",
+            "XR2 P2 N2 B RPPO2",
+            ".ends",
+        ]),
+        #- resistor beside a device column, both 8.000 wide
+        tile("RESABUTM", [
+            ".subckt RESABUTM P1 N1 B",
+            "XR1 P1 N1 B RPPO2",
+            "XM1 B NCH_11CTOP",
+            ".ends",
+        ]),
+    ]
+
+
 def resistor_wrapper_names():
-    return [top for _bare, top, _units in FRAMED_VARIANTS]
+    return [top for _bare, top, _units, _p in FRAMED_VARIANTS]
 
 
 # --- Top-level cell ------------------------------------------------------
@@ -826,7 +1619,7 @@ def main():
         for c in CONTACTS:
             for is_top in (False, True):
                 cells_out.append(
-                    build_shared_tap(t, is_top, abstract_cells, tap_name(t, c, is_top), c)
+                    build_shared_tap(t, is_top, abstract_cells, tap_name(t, c, is_top), TARGET_C)
                 )
 
     for t in TYPES:
@@ -834,7 +1627,23 @@ def main():
             base = f"{t}CH_{c}C"
             for suffix, intermediate, base_pattern, extra_layers in variants_for_type(t):
                 name = variant_name(base, suffix)
-                cell = build_concrete(name, c, c, abstract_cells, base_pattern, intermediate, extra_layers)
+                #- target_c is TARGET_C, not c: every cell is 11C WIDE
+                #- whatever its contact count. The contacts are the
+                #- device -- a 4C cell still has four -- and expand_row
+                #- pads the difference with empty columns between the
+                #- active region and the right tap, so the device is
+                #- unchanged electrically and the cell is a drop in
+                #- replacement for any other.
+                #-
+                #- Per cell widths were tried (2026-08-07) and bought
+                #- LELOTEMP_OTAR 2848 -> 2336 um2. They are not worth
+                #- it: non-uniform widths mean a column no longer abuts
+                #- its neighbour, the tap of a 4C device is a different
+                #- shape from the tap of an 11C one, and nothing in the
+                #- library lines up with anything else -- including the
+                #- resistor frame, which is 11C because 11C is the one
+                #- width that lands on the 0.4 placement unit.
+                cell = build_concrete(name, c, TARGET_C, abstract_cells, base_pattern, intermediate, extra_layers)
                 cells_out.append(cell)
                 diode = build_diode(cell)
                 if diode is not None:
@@ -844,7 +1653,7 @@ def main():
             cells_list.append(f"{base}1F2")
             cells_list.append(f"{base}5F0")
 
-    write_resistors()
+    write_resistors(abstract_cells)
 
     out = {"cells": cells_out}
     with open(OUT_PATH, "w") as f:

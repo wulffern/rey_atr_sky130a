@@ -34,11 +34,19 @@
       "afterNew": {
         "addRectangles": [
           [
+            "PR",
+            0,
+            0,
+            80000,
+            80000,
+            ""
+          ],
+          [
             "M4",
-            0,
-            0,
-            80000,
-            80000,
+            4000,
+            4000,
+            72000,
+            72000,
             ""
           ],
           [
@@ -59,28 +67,28 @@
           ],
           [
             "M5",
-            0,
-            0,
-            80000,
-            80000,
+            4000,
+            4000,
+            72000,
+            72000,
             ""
           ]
         ],
         "addPortRectangles": [
           [
             "M4",
+            4000,
             0,
-            0,
-            80000,
+            72000,
             5000,
             "",
             "A"
           ],
           [
             "M5",
+            4000,
             0,
-            0,
-            80000,
+            72000,
             5000,
             "",
             "B"
@@ -95,6 +103,41 @@
           ],
           [
             "B",
+            "M5"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "CAPTEST",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 0,
+      "composite": 1,
+      "spice": [
+        ".subckt CAPTEST A1 B1 A2 B2",
+        "XC1 A1 B1 CAPX1",
+        "XC2 A2 B2 CAPX1",
+        ".ends"
+      ],
+      "afterPaint": {
+        "resetOrigin": 1
+      },
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "A1",
+            "M4"
+          ],
+          [
+            "A2",
+            "M4"
+          ],
+          [
+            "B1",
+            "M5"
+          ],
+          [
+            "B2",
             "M5"
           ]
         ]

@@ -1,0 +1,32 @@
+ Netlist File
+ REYATR_HRPPO8
+ N0
+XA2/N
+
+ P0
+XA2/P
+
+ B
+XA2/B
+XA3/B
+XA4/B
+XA5/B
+
+ N1
+XA3/N
+
+ P1
+XA3/P
+
+ N2
+XA4/N
+
+ P2
+XA4/P
+
+ N3
+XA5/N
+
+ P3
+XA5/P
+

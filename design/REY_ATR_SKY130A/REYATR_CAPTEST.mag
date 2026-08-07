@@ -1,0 +1,30 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1786140000
+<< checkpaint >>
+rect 0 0 1600 3200
+<< m3 >>
+rect 80 0 1520 100
+rect 80 1600 1520 1700
+<< m4 >>
+rect 80 0 1520 100
+rect 80 1600 1520 1700
+use REYATR_CAPX1 XC1 
+transform 1 0 0 0 1 0
+box 0 0 1600 1600
+use REYATR_CAPX1 XC2 
+transform 1 0 0 0 1 1600
+box 0 1600 1600 3200
+<< labels >>
+flabel m3 s 80 0 1520 100 0 FreeSans 400 0 0 0 A1
+port 1 nsew signal bidirectional
+flabel m3 s 80 1600 1520 1700 0 FreeSans 400 0 0 0 A2
+port 3 nsew signal bidirectional
+flabel m4 s 80 0 1520 100 0 FreeSans 400 0 0 0 B1
+port 2 nsew signal bidirectional
+flabel m4 s 80 1600 1520 1700 0 FreeSans 400 0 0 0 B2
+port 4 nsew signal bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 3200
+<< end >>
