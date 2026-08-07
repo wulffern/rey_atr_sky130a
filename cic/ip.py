@@ -21,10 +21,42 @@ TOP_OUT_PATH = os.path.join(CIC_DIR, "top.json")
 CELLS_LIST_PATH = os.path.join(CIC_DIR, "cells")
 CELLS_JSON_PATH = os.path.join(CIC_DIR, "cells.json")
 
+#- The placement unit, 0.4 um. Heights are already on it for free: the
+#- vertical grid is 0.4, a device is 4.000 and a tap 2.400.
+#-
+#- Widths are not, and cannot be padded onto it. The pattern pitch is
+#- 0.32, and the cell's box is deliberately two columns narrower than
+#- the cell is drawn -- that is what makes the guard rings of two
+#- abutted columns overlap instead of merely touching. widthoffset is a
+#- qreal, so the box can be moved by a fraction of a column, but moving
+#- it at all eats the overlap: measured, snapping the box to 0.4 breaks
+#- every *CTOP cell whose width was not already on the unit, in both
+#- directions, with "this layer can't abut or partially overlap between
+#- subcells", and leaves 6C alone precisely because 6C already lands
+#- there. widthoffset -2 is load bearing.
+#-
+#- A width lands on 0.4 by itself when (14 + C) is a multiple of five,
+#- so C = 6, 11, 16, 21 give 6.40, 8.00, 9.60, 11.20 with widthoffset
+#- untouched and every CTOP still clean -- measured. Getting the unit
+#- therefore means choosing those contact counts, which changes the
+#- device widths a design gets, not padding the ones we have.
+GRID_UM = 0.4
+
 TYPES = ["P", "N"]
 CONTACTS = [2,4,6,8,12]
 TARGET_C = max(CONTACTS)  # uniform target contact count
 BASE_WIDTH = 19           # base abstract pattern width in columns
+
+
+def _tech_units():
+    """(db per pattern column, db per placement grid step) from the tech."""
+    import json as _json
+    with open(os.path.join(CIC_DIR, "sky130.tech")) as f:
+        tech = _json.loads("\n".join(
+            l for l in f if not l.strip().startswith("//")))
+    rules = tech["rules"]
+    gamma = tech["technology"]["gamma"]
+    return rules["ROUTE"]["horizontalgrid"] * gamma, int(GRID_UM * 10000)
 
 
 def load_abstract_cells():
@@ -210,7 +242,7 @@ def tap_name(t, c, is_top):
     return f"{t}CH_{c}CTAP{'TOP' if is_top else 'BOT'}"
 
 
-def build_shared_tap(t, is_top, abstract_cells, name):
+def build_shared_tap(t, is_top, abstract_cells, name, c=None):
     """Build a TAPTOP/TAPBOT for one transistor type ('P' or 'N').
 
     For t='P' the cell carries the PMOS body tap (NTAP + NTAPC from
@@ -221,7 +253,11 @@ def build_shared_tap(t, is_top, abstract_cells, name):
     base_name = ("PTAPTOP" if t == "P" else "NTAPTOP") if is_top else \
                 ("PTAPBOT" if t == "P" else "NTAPBOT")
     src = abstract_cells[base_name]
-    layers = [expand_layer(le, TARGET_C, TARGET_C) for le in src["fillCoordinatesFromStrings"]]
+    #- the tap has to be the width of the device it caps. It was built
+    #- at TARGET_C, which was invisible while every device was that wide
+    #- and puts an 8.32 um tap on a 5.76 um column the moment they are not
+    c = TARGET_C if c is None else c
+    layers = [expand_layer(le, c, c) for le in src["fillCoordinatesFromStrings"]]
     cell = {
         "name": name,
         "class": src.get("class", "cIcCore::PatternTile"),
@@ -582,7 +618,7 @@ def main():
         for c in CONTACTS:
             for is_top in (False, True):
                 cells_out.append(
-                    build_shared_tap(t, is_top, abstract_cells, tap_name(t, c, is_top))
+                    build_shared_tap(t, is_top, abstract_cells, tap_name(t, c, is_top), c)
                 )
 
     for t in TYPES:
@@ -590,7 +626,7 @@ def main():
             base = f"{t}CH_{c}C"
             for suffix, intermediate, base_pattern, extra_layers in variants_for_type(t):
                 name = variant_name(base, suffix)
-                cell = build_concrete(name, c, TARGET_C, abstract_cells, base_pattern, intermediate, extra_layers)
+                cell = build_concrete(name, c, c, abstract_cells, base_pattern, intermediate, extra_layers)
                 cells_out.append(cell)
                 diode = build_diode(cell)
                 if diode is not None:
