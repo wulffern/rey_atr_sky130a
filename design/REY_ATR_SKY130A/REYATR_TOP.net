@@ -1,32 +1,32 @@
  Netlist File
  REYATR_TOP
- P11
-x11/P
+ P21
+x21/P
 
- N11
-x11/N
+ N21
+x21/N
 
  B
-x11/B
-x12/B
-x13/B
-x14/B
+x21/B
+x22/B
+x23/B
+x24/B
 
- P12
-x12/P
+ P22
+x22/P
 
- N12
-x12/N
+ N22
+x22/N
 
- P13
-x13/P
+ P23
+x23/P
 
- N13
-x13/N
+ N23
+x23/N
 
- P14
-x14/P
+ P24
+x24/P
 
- N14
-x14/N
+ N24
+x24/N
 

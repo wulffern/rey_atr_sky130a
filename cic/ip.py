@@ -43,8 +43,19 @@ CELLS_JSON_PATH = os.path.join(CIC_DIR, "cells.json")
 GRID_UM = 0.4
 
 TYPES = ["P", "N"]
-CONTACTS = [2,4,6,8,12]
-TARGET_C = max(CONTACTS)  # uniform target contact count
+CONTACTS = [2,3,4,5,6,7,8,9,10,11]
+TARGET_C = max(CONTACTS)  # the widest variant; widths are per cell now
+
+#- 2 is the floor and 11 the ceiling. 1C is not a transistor worth
+#- having -- expand_row would duplicate the active column minus once,
+#- which leaves the base pattern unwidened rather than narrowed, so a
+#- 1C cell is a 2C cell that lies about its width.
+#-
+#- 11 and not 12 because 11C is 8.000 um: (14 + C) x 0.32 lands on the
+#- 0.4 um placement unit exactly when (14 + C) is a multiple of five, so
+#- of everything in range only 6C (6.40) and 11C (8.00) do. Making 11
+#- the ceiling puts the widest cell in the library on the unit, which is
+#- the one a top level placement has to count in.
 BASE_WIDTH = 19           # base abstract pattern width in columns
 
 
