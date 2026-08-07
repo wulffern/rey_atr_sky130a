@@ -501,12 +501,18 @@ def _build_resistor(name, N, mode):
         #- what produced two errors per stripe. x3 gives 1.2 um per row,
         #- the same row height jnw_tr's RES family lands on
         "afterNew": {
-            #- 1.25 and not 1.125: the stripe pitch becomes 0.40 um,
-            #- which is the placement unit, so every resistor width is a
-            #- whole number of units by construction rather than by
-            #- picking unit counts. 0.36 was the DRC minimum, not a
-            #- target, and the stripe is 11% wider for it.
-            "horizontalGridMultiplier": 1.25,
+            #- 1.125, giving a 0.36 um stripe. Do not raise this to put
+            #- widths on the placement unit: the stripe's width IS the
+            #- pitch here -- the pattern paints one column -- so 1.25
+            #- takes w from 0.36 to 0.40 and drops R_unit by 10%. Every
+            #- variant is built on one fixed unit stripe precisely so
+            #- R_unit does not move, and a 10% resistor shift is not a
+            #- layout change. Widths land on the unit by unit count
+            #- instead: cols = 4N+4, and cols x 0.36 is a multiple of 0.4
+            #- when cols is a multiple of ten, so N = 4, 9, 14, 19.
+            #- RPPO4 is 7.200 x 12.000, both on the unit, which is what
+            #- makes it the tile to stack.
+            "horizontalGridMultiplier": 1.125,
             "verticalGridMultiplier": 3,
         },
         "beforePlace": {
@@ -562,6 +568,26 @@ def _build_wrapper(name, inner_cell):
 # is why jnw_tr's family also starts at RES2. Widening the lone stripe
 # would fix the rule but change R_unit, and every variant here is built
 # on one fixed unit stripe so that R_unit stays the same.
+#- Not here yet: the stacked variants. A tall resistor is the right
+#- shape -- RPPO4 stacked twice is 11.2 x 28.0 against the flat RPPO8's
+#- 16.96 x 16.0, same units and same R, and 28.0 is the height of the
+#- NMOS column it would sit beside. What is not solved is the seam.
+#- Both of a tile's terminals sit on its top row, because an even stripe
+#- count brings the serpentine back to the side it left, so:
+#-   stacked plain      the tile above drops its blank bottom straps on
+#-                      the tile below's N and P. 1 short, 1 open, and
+#-                      DRC sees neither -- metal on metal, two nets
+#-   stacked, alternateGroup (mirrors every second tile)   still 1/1
+#-   side by side, alternateGroup                          0 shorts, 1 open
+#-   side by side + addConnectivityRoute on the link net   1 short, 0 opens
+#-                      the bar spans the whole net extent and runs over
+#-                      N and P of both tiles, shorting all three
+#- The link wants to be pin to pin and short. addDirectedRoute with
+#- XA1:P-XA2:N did not resolve. A tile with an odd stripe count would
+#- put N at the top and P at the bottom and make stacking trivial, but
+#- an odd count off the ten column multiple is off the placement unit --
+#- 3 stripes is 5.76 um, and the counts that land are 4, 9, 14, 19.
+
 RESISTOR_VARIANTS = [
     ("RPPO2",   2,  "S"),
     ("RPPO4",   4,  "S"),

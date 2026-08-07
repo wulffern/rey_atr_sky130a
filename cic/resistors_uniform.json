@@ -8,7 +8,7 @@
       "polyWidthAdjust": 0,
       "abstract": 0,
       "afterNew": {
-        "horizontalGridMultiplier": 1.25,
+        "horizontalGridMultiplier": 1.125,
         "verticalGridMultiplier": 3
       },
       "beforePlace": {
@@ -103,7 +103,7 @@
       "polyWidthAdjust": 0,
       "abstract": 0,
       "afterNew": {
-        "horizontalGridMultiplier": 1.25,
+        "horizontalGridMultiplier": 1.125,
         "verticalGridMultiplier": 3
       },
       "beforePlace": {
@@ -198,7 +198,7 @@
       "polyWidthAdjust": 0,
       "abstract": 0,
       "afterNew": {
-        "horizontalGridMultiplier": 1.25,
+        "horizontalGridMultiplier": 1.125,
         "verticalGridMultiplier": 3
       },
       "beforePlace": {
@@ -293,7 +293,7 @@
       "polyWidthAdjust": 0,
       "abstract": 0,
       "afterNew": {
-        "horizontalGridMultiplier": 1.25,
+        "horizontalGridMultiplier": 1.125,
         "verticalGridMultiplier": 3
       },
       "beforePlace": {

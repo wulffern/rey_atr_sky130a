@@ -3,7 +3,7 @@ tech sky130A
 magscale 1 2
 timestamp 1786053600
 << checkpaint >>
-rect 0 0 6240 68000
+rect 0 0 5696 68000
 use REYATR_NCH_2CTOP x1 
 transform 1 0 0 0 1 0
 box 0 0 2048 2560
@@ -66,17 +66,17 @@ transform 1 0 0 0 1 49440
 box 0 49440 3200 52000
 use REYATR_RPPO2_TOP x21 
 transform 1 0 0 0 1 52800
-box 0 52800 1760 56000
+box 0 52800 1664 56000
 use REYATR_RPPO4_TOP x22 
 transform 1 0 0 0 1 56800
-box 0 56800 2400 60000
+box 0 56800 2240 60000
 use REYATR_RPPO8_TOP x23 
 transform 1 0 0 0 1 60800
-box 0 60800 3680 64000
+box 0 60800 3392 64000
 use REYATR_RPPO16_TOP x24 
 transform 1 0 0 0 1 64800
-box 0 64800 6240 68000
+box 0 64800 5696 68000
 << labels >>
 << properties >>
-string FIXED_BBOX 0 0 6240 68000
+string FIXED_BBOX 0 0 5696 68000
 << end >>
