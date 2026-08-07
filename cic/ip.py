@@ -737,6 +737,23 @@ def _build_wrapper(name, inner_cell):
 #- poly, so it wants an M2 jumper this family does not use yet.
 FRAMED_VARIANTS = [("RPPO4", 4), ("RPPO2", 2)]
 
+#- No series chain cell here, and on purpose. Stacking whole guarded
+#- tiles is the right way to build a bigger resistor -- each keeps its
+#- own ring so nothing collides, unlike bare tiles, whose blank bottom
+#- straps land on the terminals below -- but the chain does not belong
+#- in the library. Measured, as a library cell it needs two things the
+#- library cannot know:
+#-   the link between tiles has to hop each guard. On M1 it goes
+#-   through one: B shorted to N and to the link net. On M2 it clears
+#-   the guard but a plain vertical runs the full height of the net's
+#-   extent and grazes the next terminal, N shorted to the link.
+#-   the guards do not tie themselves: B comes out split, one component
+#-   per tile.
+#- Both are the parent's job and the parent has the tools -- a named
+#- channel for the link, addPowerGuardConnection for the rings -- the
+#- same division as transistors, where the library ships devices and
+#- the design stacks and connects them.
+
 RESISTOR_VARIANTS = [
     ("RPPO8",   8,  "S"),
     ("RPPO16", 16,  "S"),
