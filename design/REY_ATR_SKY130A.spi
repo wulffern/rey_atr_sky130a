@@ -127,6 +127,13 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=0.96
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_2C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_2C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=0.96  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_PCH_2C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_PCH_2C5F0 D G S B
@@ -134,9 +141,23 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=0.96
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_2C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_2C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=0.96  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_PCH_2C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_PCH_2C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=0.96  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_PCH_2C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_PCH_2C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=0.96  
 .ENDS
 
@@ -162,6 +183,13 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=1.6
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_4C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_4C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=1.6  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_PCH_4C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_PCH_4C5F0 D G S B
@@ -169,9 +197,23 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=1.6
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_4C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_4C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=1.6  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_PCH_4C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_PCH_4C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=1.6  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_PCH_4C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_PCH_4C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=1.6  
 .ENDS
 
@@ -197,6 +239,13 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=2.24
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_6C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_6C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=2.24  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_PCH_6C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_PCH_6C5F0 D G S B
@@ -204,9 +253,23 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=2.24
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_6C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_6C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=2.24  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_PCH_6C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_PCH_6C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=2.24  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_PCH_6C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_PCH_6C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=2.24  
 .ENDS
 
@@ -232,6 +295,13 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=2.88
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_8C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_8C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=2.88  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_PCH_8C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_PCH_8C5F0 D G S B
@@ -239,9 +309,23 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=2.88
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_8C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_8C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=2.88  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_PCH_8C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_PCH_8C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=2.88  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_PCH_8C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_PCH_8C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=2.88  
 .ENDS
 
@@ -267,6 +351,13 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=4.16
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_12C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_12C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.22  nf=2  w=4.16  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_PCH_12C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_PCH_12C5F0 D G S B
@@ -274,9 +365,23 @@ XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=4.16
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_PCH_12C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_PCH_12C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8  l=0.94  nf=2  w=4.16  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_PCH_12C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_PCH_12C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=4.16  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_PCH_12C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_PCH_12C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__pfet_01v8_lvt  l=0.94  nf=2  w=4.16  
 .ENDS
 
@@ -302,6 +407,13 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=0.96
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_2C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_2C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=0.96  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_NCH_2C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_NCH_2C5F0 D G S B
@@ -309,9 +421,23 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=0.96
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_2C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_2C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=0.96  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_NCH_2C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_NCH_2C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=0.96  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_NCH_2C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_NCH_2C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=0.96  
 .ENDS
 
@@ -337,6 +463,13 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=1.6
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_4C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_4C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=1.6  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_NCH_4C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_NCH_4C5F0 D G S B
@@ -344,9 +477,23 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=1.6
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_4C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_4C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=1.6  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_NCH_4C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_NCH_4C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=1.6  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_NCH_4C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_NCH_4C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=1.6  
 .ENDS
 
@@ -372,6 +519,13 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=2.24
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_6C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_6C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=2.24  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_NCH_6C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_NCH_6C5F0 D G S B
@@ -379,9 +533,23 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=2.24
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_6C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_6C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=2.24  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_NCH_6C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_NCH_6C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=2.24  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_NCH_6C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_NCH_6C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=2.24  
 .ENDS
 
@@ -407,6 +575,13 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=2.88
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_8C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_8C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=2.88  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_NCH_8C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_NCH_8C5F0 D G S B
@@ -414,9 +589,23 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=2.88
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_8C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_8C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=2.88  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_NCH_8C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_NCH_8C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=2.88  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_NCH_8C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_NCH_8C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=2.88  
 .ENDS
 
@@ -442,6 +631,13 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=4.16
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_12C1F2D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_12C1F2D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.22  nf=2  w=4.16  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_NCH_12C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_NCH_12C5F0 D G S B
@@ -449,9 +645,23 @@ XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=4.16
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_NCH_12C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_NCH_12C5F0D D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8  l=0.94  nf=2  w=4.16  
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_LVT_NCH_12C5F0 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_LVT_NCH_12C5F0 D G S B
+XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=4.16  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_LVT_NCH_12C5F0D <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_LVT_NCH_12C5F0D D G S B
 XMM1 D G S B sky130_fd_pr__nfet_01v8_lvt  l=0.94  nf=2  w=4.16  
 .ENDS
 
