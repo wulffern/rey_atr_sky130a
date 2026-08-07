@@ -1405,6 +1405,14 @@ def _build_hrow_unified(name):
         "class": "Gds::GdsPatternHighResistor",
         "abstract": 0,
         "polyWidthAdjust": 0,
+        #- the same symbol RPPO* uses, so this is a drop-in for them in
+        #- a schematic. Without it cicpy generates one with all three
+        #- pins stacked on the left edge 20 apart, and a design that
+        #- swapped RPPO4 for this cell had every pin land on one wire:
+        #- "xd2<4> VS VS VS", the ladder unwired and B -- the guard --
+        #- shorted to VS. cic/res puts P and N 80 apart with B at
+        #- (40,20), which is where an existing schematic's wires are.
+        "meta": {"symbol": "cic/res"},
         #- the ring cells' own offsets, verbatim: this is what makes the
         #- guard overhang its box and merge with the column beside it
         "yoffset": -0.5,

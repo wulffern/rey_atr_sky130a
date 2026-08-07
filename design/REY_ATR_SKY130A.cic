@@ -232167,6 +232167,7 @@
             "libcell": false,
             "libpath": "",
             "meta": {
+                "symbol": "cic/res"
             },
             "name": "REYATR_RES_36C2F0",
             "net": "",

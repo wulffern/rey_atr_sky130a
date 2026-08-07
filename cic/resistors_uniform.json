@@ -436,6 +436,9 @@
       "class": "Gds::GdsPatternHighResistor",
       "abstract": 0,
       "polyWidthAdjust": 0,
+      "meta": {
+        "symbol": "cic/res"
+      },
       "yoffset": -0.5,
       "xoffset": -1.5,
       "widthoffset": -2,
