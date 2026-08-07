@@ -91,6 +91,48 @@ def expand_layer(layer_entry, c, target_c):
     return [layer] + [expand_row(r, c, target_c, layer) for r in layer_entry[1:]]
 
 
+def _runs(row):
+    """Contiguous runs of metal in a pattern row, as (start, end) pairs."""
+    out, start = [], None
+    for i, ch in enumerate(row + "-"):
+        if ch != "-":
+            if start is None:
+                start = i
+        elif start is not None:
+            out.append((start, i - 1))
+            start = None
+    return out
+
+
+def _tie_drain_to_gate(rows, drain="D", gate="G"):
+    """Fill the gap between the drain run and the gate column.
+
+    In every REYATR pattern the drain run stops exactly one empty column
+    short of the gate's vertical, on the same row. So a diode connection
+    is one character: no via, no routing layer, nothing outside the
+    abutment box, and nothing for a router to get wrong. Returns False
+    if the pattern does not have that shape, rather than guessing.
+    """
+    grow = next((r for r in rows if gate in r), None)
+    if grow is None:
+        return False
+    gcol = grow.index(gate)
+    drow = next((i for i, r in enumerate(rows) if drain in r), None)
+    if drow is None:
+        return False
+    row = rows[drow]
+    run = next((r for r in _runs(row) if r[0] <= row.index(drain) <= r[1]), None)
+    if run is None or run[1] >= gcol:
+        return False
+    #- the gate's own vertical on the drain's row
+    if row[gcol] == "-":
+        return False
+    if any(ch != "-" for ch in row[run[1] + 1:gcol]):
+        return False
+    rows[drow] = row[:run[1] + 1] + "x" * (gcol - run[1] - 1) + row[gcol:]
+    return True
+
+
 def build_concrete(name, c, target_c, abstract_cells, base_pattern, intermediate, extra_layers):
     base = abstract_cells[base_pattern]
     cell = {"name": name}
@@ -116,6 +158,31 @@ def build_concrete(name, c, target_c, abstract_cells, base_pattern, intermediate
     cell["fillCoordinatesFromStrings"] = layers
 
     return cell
+
+
+def build_diode(cell):
+    """A diode connected twin of a transistor cell, tied inside the cell.
+
+    Same device, same box, same everything but one character of M1. A
+    netlist that shorts a gate to its own drain gets this cell instead
+    of the plain one and needs no tie drawn at assembly, which is the
+    cheapest connection in the library: no via, no routing layer, and
+    nothing crossing the channel that the nets with somewhere to go
+    need.
+    """
+    import copy
+    out = copy.deepcopy(cell)
+    out["name"] = cell["name"] + "D"
+    tied = False
+    for entry in out["fillCoordinatesFromStrings"]:
+        if entry[0] != "M1":
+            continue
+        rows = entry[1:]
+        tied = _tie_drain_to_gate(rows)
+        entry[1:] = rows
+    if not tied:
+        return None
+    return out
 
 
 def variants_for_type(t):
@@ -523,9 +590,11 @@ def main():
             base = f"{t}CH_{c}C"
             for suffix, intermediate, base_pattern, extra_layers in variants_for_type(t):
                 name = variant_name(base, suffix)
-                cells_out.append(
-                    build_concrete(name, c, TARGET_C, abstract_cells, base_pattern, intermediate, extra_layers)
-                )
+                cell = build_concrete(name, c, TARGET_C, abstract_cells, base_pattern, intermediate, extra_layers)
+                cells_out.append(cell)
+                diode = build_diode(cell)
+                if diode is not None:
+                    cells_out.append(diode)
             cells_out.append(top_spice(base, t, c))
 
             cells_list.append(f"{base}1F2")
