@@ -24,8 +24,8 @@
         "x18 B PCH_9CTOP",
         "x19 B PCH_10CTOP",
         "x20 B PCH_11CTOP",
-        "x21 P21 N21 B RPPO8_TOP yoffset=10",
-        "x22 P22 N22 B RPPO16_TOP yoffset=10",
+        "x21 P21 N21 B RPPO4 yoffset=10",
+        "x22 P22 N22 B RPPO2 yoffset=10",
         ".ends"
       ]
     }

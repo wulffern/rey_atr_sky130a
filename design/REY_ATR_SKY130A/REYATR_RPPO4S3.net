@@ -1,0 +1,21 @@
+ Netlist File
+ REYATR_RPPO4S3
+ P
+XA1/P
+
+ i1
+XA1/N
+XA2/P
+
+ B
+XA1/B
+XA2/B
+XA3/B
+
+ i2
+XA2/N
+XA3/P
+
+ N
+XA3/N
+

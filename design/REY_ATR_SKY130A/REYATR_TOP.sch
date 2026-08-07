@@ -65,14 +65,14 @@ C {devices/lab_pin.sym} 1360.0 0.0 0 0 {name=l18 sig_type=std_logic lab=B }
 C {REY_ATR_SKY130A/REYATR_PCH_11CTOP.sym} 1400 120.0 0 0 {name=Xx20}
 N 1360.0 120.0 1380.0 120.0 {lab=B}
 C {devices/lab_pin.sym} 1360.0 120.0 0 0 {name=l19 sig_type=std_logic lab=B }
-C {REY_ATR_SKY130A/REYATR_RPPO8_TOP.sym} 1400 240.0 0 0 {name=Xx21}
+C {REY_ATR_SKY130A/REYATR_RPPO4.sym} 1400 240.0 0 0 {name=Xx21}
 N 1380.0 240.0 1400.0 240.0 {lab=P21}
 C {devices/lab_pin.sym} 1380.0 240.0 0 0 {name=l20 sig_type=std_logic lab=P21 }
 N 1500.0 240.0 1480.0 240.0 {lab=N21}
 C {devices/lab_pin.sym} 1500.0 240.0 2 0 {name=l21 sig_type=std_logic lab=N21 }
 N 1440.0 280.0 1440.0 260.0 {lab=B}
 C {devices/lab_pin.sym} 1440.0 280.0 1 0 {name=l22 sig_type=std_logic lab=B }
-C {REY_ATR_SKY130A/REYATR_RPPO16_TOP.sym} 1400 370.0 0 0 {name=Xx22}
+C {REY_ATR_SKY130A/REYATR_RPPO2.sym} 1400 370.0 0 0 {name=Xx22}
 N 1380.0 370.0 1400.0 370.0 {lab=P22}
 C {devices/lab_pin.sym} 1380.0 370.0 0 0 {name=l23 sig_type=std_logic lab=P22 }
 N 1500.0 370.0 1480.0 370.0 {lab=N22}

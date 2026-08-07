@@ -735,7 +735,11 @@ def _build_wrapper(name, inner_cell):
 #- in parallel, which needs N on the outer two stripes while P holds the
 #- inner two. Both will not fit on the single free metal row above the
 #- poly, so it wants an M2 jumper this family does not use yet.
-FRAMED_VARIANTS = [("RPPO4", 4), ("RPPO2", 2)]
+#- (bare cell, guarded cell, units). The guarded one carries the plain
+#- name because it is the one a design instantiates: it has the tap ring
+#- and can stand on its own. The bare core is RES*, following the split
+#- jnw_tr uses, and exists only to be wrapped.
+FRAMED_VARIANTS = [("RES4", "RPPO4", 4), ("RES2", "RPPO2", 2)]
 
 #- No series chain cell here, and on purpose. Stacking whole guarded
 #- tiles is the right way to build a bigger resistor -- each keeps its
@@ -754,33 +758,24 @@ FRAMED_VARIANTS = [("RPPO4", 4), ("RPPO2", 2)]
 #- same division as transistors, where the library ships devices and
 #- the design stacks and connects them.
 
-RESISTOR_VARIANTS = [
-    ("RPPO8",   8,  "S"),
-    ("RPPO16", 16,  "S"),
-#    ("RPPO_P2",   2,  "P"),
-#    ("RPPO_P4",   4,  "P"),
-#    ("RPPO_P8",   8,  "P"),
-#    ("RPPO_P16", 16,  "P"),
-]
-
+#- The flat family (RPPO8, RPPO16 -- one row of many stripes) is gone.
+#- Their widths never landed on the placement unit, 12.960 and 24.480
+#- against a 0.4 um step, and the shape is wrong anyway: short and wide
+#- beside device columns that are tall and narrow. A design that wants
+#- eight units stacks two RPPO4.
 
 def write_resistors():
     cells = []
     # 1. Resistor cells
-    for name, units in FRAMED_VARIANTS:
-        cells.append(_build_framed(name, units))
-        cells.append(_build_wrapper(f"{name}_TOP", name))
-    for name, N, mode in RESISTOR_VARIANTS:
-        cells.append(_build_resistor(name, N, mode))
-    # 2. Composite wrappers that ring each bare resistor with a guard
-    for name, _N, _mode in RESISTOR_VARIANTS:
-        cells.append(_build_wrapper(f"{name}_TOP", name))
+    for bare, top, units in FRAMED_VARIANTS:
+        cells.append(_build_framed(bare, units))
+        cells.append(_build_wrapper(top, bare))
     with open(RES_OUT_PATH, "w") as f:
         json.dump({"cells": cells}, f, indent=2)
 
 
 def resistor_wrapper_names():
-    return [f"{name}_TOP" for name, _N, _mode in RESISTOR_VARIANTS]
+    return [top for _bare, top, _units in FRAMED_VARIANTS]
 
 
 # --- Top-level cell ------------------------------------------------------

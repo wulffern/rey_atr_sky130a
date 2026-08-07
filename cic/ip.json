@@ -1,15 +1,14 @@
 {
-	"options" :
-	{
-		"ignoreSetYoffsetHalf" : false,
-		"prefix" : "REYATR_"
-	},
-	"include" : [
-		"transistors.json",
-		"transistors_uniform.json",
-		"resistors_uniform.json",
-		"top.json"
-
-	],
-    "cells" : []
+  "options": {
+    "ignoreSetYoffsetHalf": false,
+    "prefix": "REYATR_"
+  },
+  "include": [
+    "transistors.json",
+    "transistors_uniform.json",
+    "resistors_uniform.json",
+    "capacitor.json",
+    "top.json"
+  ],
+  "cells": []
 }
