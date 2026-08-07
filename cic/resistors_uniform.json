@@ -1,101 +1,6 @@
 {
   "cells": [
     {
-      "name": "RPPO2",
-      "class": "Gds::GdsPatternHighResistor",
-      "yoffset": -0.5,
-      "xoffset": -0.5,
-      "polyWidthAdjust": 0,
-      "abstract": 0,
-      "afterNew": {
-        "horizontalGridMultiplier": 1.125,
-        "verticalGridMultiplier": 3
-      },
-      "beforePlace": {
-        "addEnclosuresByRectangle": [
-          [
-            "PO",
-            [
-              0,
-              2,
-              "width",
-              6
-            ],
-            [
-              "OP"
-            ]
-          ],
-          [
-            "PO",
-            [
-              "self"
-            ],
-            [
-              "PWT"
-            ]
-          ]
-        ]
-      },
-      "fillCoordinatesFromStrings": [
-        [
-          "POR",
-          "-------------",
-          "-------------",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----"
-        ],
-        [
-          "DMYPO",
-          "-------------",
-          "-------------",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X",
-          "X-----------X"
-        ],
-        [
-          "CPOXR",
-          "-------------",
-          "-------------",
-          "----X---X----",
-          "----X---X----",
-          "-------------",
-          "-------------",
-          "-------------",
-          "-------------",
-          "-------------",
-          "----X---X----",
-          "----X---X----"
-        ],
-        [
-          "M1",
-          "----N---P----",
-          "----X---X----",
-          "----X---X----",
-          "----X---X----",
-          "-------------",
-          "-------------",
-          "-------------",
-          "-------------",
-          "-------------",
-          "----XXXXX----",
-          "----XXXXX----"
-        ]
-      ]
-    },
-    {
       "name": "RPPO4",
       "class": "Gds::GdsPatternHighResistor",
       "yoffset": -0.5,
@@ -189,6 +94,177 @@
           "----XXXXX---XXXXX----"
         ]
       ]
+    },
+    {
+      "name": "RPPO4_TOP",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 0,
+      "composite": 1,
+      "meta": {
+        "symbol": "cic/res"
+      },
+      "spice": [
+        ".subckt RPPO4_TOP P N B",
+        "XA1 N P B RPPO4",
+        ".ends"
+      ],
+      "afterPlace": {
+        "addGuard": [
+          "B",
+          3,
+          [
+            "PTAP"
+          ]
+        ]
+      },
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "P",
+            "M1"
+          ],
+          [
+            "N",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "RPPO2",
+      "class": "Gds::GdsPatternHighResistor",
+      "yoffset": -0.5,
+      "xoffset": -0.5,
+      "polyWidthAdjust": 0,
+      "abstract": 0,
+      "afterNew": {
+        "horizontalGridMultiplier": 1.125,
+        "verticalGridMultiplier": 3
+      },
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PO",
+            [
+              0,
+              2,
+              "width",
+              6
+            ],
+            [
+              "OP"
+            ]
+          ],
+          [
+            "PO",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      },
+      "fillCoordinatesFromStrings": [
+        [
+          "POR",
+          "---------------------",
+          "---------------------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------"
+        ],
+        [
+          "DMYPO",
+          "---------------------",
+          "---------------------",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X",
+          "X---X-----------X---X"
+        ],
+        [
+          "CPOXR",
+          "---------------------",
+          "---------------------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "---------------------",
+          "---------------------",
+          "---------------------",
+          "---------------------",
+          "---------------------",
+          "--------X---X--------",
+          "--------X---X--------"
+        ],
+        [
+          "M1",
+          "--------N---P--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "--------X---X--------",
+          "---------------------",
+          "---------------------",
+          "---------------------",
+          "---------------------",
+          "---------------------",
+          "--------XXXXX--------",
+          "--------XXXXX--------"
+        ]
+      ]
+    },
+    {
+      "name": "RPPO2_TOP",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 0,
+      "composite": 1,
+      "meta": {
+        "symbol": "cic/res"
+      },
+      "spice": [
+        ".subckt RPPO2_TOP P N B",
+        "XA1 N P B RPPO2",
+        ".ends"
+      ],
+      "afterPlace": {
+        "addGuard": [
+          "B",
+          3,
+          [
+            "PTAP"
+          ]
+        ]
+      },
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "P",
+            "M1"
+          ],
+          [
+            "N",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
     },
     {
       "name": "RPPO8",
@@ -379,82 +455,6 @@
           "----XXXXX---XXXXX---XXXXX---XXXXX---XXXXX---XXXXX---XXXXX---XXXXX----"
         ]
       ]
-    },
-    {
-      "name": "RPPO2_TOP",
-      "class": "Layout::LayoutDigitalCell",
-      "boundaryIgnoreRouting": 0,
-      "composite": 1,
-      "meta": {
-        "symbol": "cic/res"
-      },
-      "spice": [
-        ".subckt RPPO2_TOP P N B",
-        "XA1 N P B RPPO2",
-        ".ends"
-      ],
-      "afterPlace": {
-        "addGuard": [
-          "B",
-          3,
-          [
-            "PTAP"
-          ]
-        ]
-      },
-      "afterRoute": {
-        "addPortOnRects": [
-          [
-            "P",
-            "M1"
-          ],
-          [
-            "N",
-            "M1"
-          ]
-        ]
-      },
-      "afterPaint": {
-        "resetOrigin": 1
-      }
-    },
-    {
-      "name": "RPPO4_TOP",
-      "class": "Layout::LayoutDigitalCell",
-      "boundaryIgnoreRouting": 0,
-      "composite": 1,
-      "meta": {
-        "symbol": "cic/res"
-      },
-      "spice": [
-        ".subckt RPPO4_TOP P N B",
-        "XA1 N P B RPPO4",
-        ".ends"
-      ],
-      "afterPlace": {
-        "addGuard": [
-          "B",
-          3,
-          [
-            "PTAP"
-          ]
-        ]
-      },
-      "afterRoute": {
-        "addPortOnRects": [
-          [
-            "P",
-            "M1"
-          ],
-          [
-            "N",
-            "M1"
-          ]
-        ]
-      },
-      "afterPaint": {
-        "resetOrigin": 1
-      }
     },
     {
       "name": "RPPO8_TOP",

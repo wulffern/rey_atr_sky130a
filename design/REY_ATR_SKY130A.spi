@@ -1360,6 +1360,23 @@ xb4  REYATR_NCH_11CTAPTOP
 .ENDS
 
 *-------------------------------------------------------------
+* REYATR_RPPO4 <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_RPPO4 N P B
+XRR1_0 N INT_0 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
+XRR1_1 INT_0 INT_1 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
+XRR1_2 INT_1 INT_2 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
+XRR1_3 INT_2 P B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
+.ENDS
+
+*-------------------------------------------------------------
+* REYATR_RPPO4_TOP <class 'cicpy.core.layoutcell.LayoutCell'>
+*-------------------------------------------------------------
+.SUBCKT REYATR_RPPO4_TOP P N B
+XA1 N P B REYATR_RPPO4
+.ENDS
+
+*-------------------------------------------------------------
 * REYATR_RPPO2 <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
 .SUBCKT REYATR_RPPO2 N P B
@@ -1368,13 +1385,10 @@ XRR1_1 INT_0 P B sky130_fd_pr__res_high_po  l=7.2  w=0.36
 .ENDS
 
 *-------------------------------------------------------------
-* REYATR_RPPO4 <class 'cicpy.core.layoutcell.LayoutCell'>
+* REYATR_RPPO2_TOP <class 'cicpy.core.layoutcell.LayoutCell'>
 *-------------------------------------------------------------
-.SUBCKT REYATR_RPPO4 N P B
-XRR1_0 N INT_0 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
-XRR1_1 INT_0 INT_1 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
-XRR1_2 INT_1 INT_2 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
-XRR1_3 INT_2 P B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
+.SUBCKT REYATR_RPPO2_TOP P N B
+XA1 N P B REYATR_RPPO2
 .ENDS
 
 *-------------------------------------------------------------
@@ -1411,20 +1425,6 @@ XRR1_12 INT_11 INT_12 B sky130_fd_pr__res_high_po  l=7.2  w=0.36
 XRR1_13 INT_12 INT_13 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
 XRR1_14 INT_13 INT_14 B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
 XRR1_15 INT_14 P B sky130_fd_pr__res_high_po  l=7.2  w=0.36  
-.ENDS
-
-*-------------------------------------------------------------
-* REYATR_RPPO2_TOP <class 'cicpy.core.layoutcell.LayoutCell'>
-*-------------------------------------------------------------
-.SUBCKT REYATR_RPPO2_TOP P N B
-XA1 N P B REYATR_RPPO2
-.ENDS
-
-*-------------------------------------------------------------
-* REYATR_RPPO4_TOP <class 'cicpy.core.layoutcell.LayoutCell'>
-*-------------------------------------------------------------
-.SUBCKT REYATR_RPPO4_TOP P N B
-XA1 N P B REYATR_RPPO4
 .ENDS
 
 *-------------------------------------------------------------
@@ -1465,8 +1465,6 @@ x17 B REYATR_PCH_8CTOP
 x18 B REYATR_PCH_9CTOP
 x19 B REYATR_PCH_10CTOP
 x20 B REYATR_PCH_11CTOP
-x21 P21 N21 B REYATR_RPPO2_TOP
-x22 P22 N22 B REYATR_RPPO4_TOP
-x23 P23 N23 B REYATR_RPPO8_TOP
-x24 P24 N24 B REYATR_RPPO16_TOP
+x21 P21 N21 B REYATR_RPPO8_TOP
+x22 P22 N22 B REYATR_RPPO16_TOP
 .ENDS

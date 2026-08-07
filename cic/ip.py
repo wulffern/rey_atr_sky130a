@@ -478,6 +478,142 @@ def _m1_rows(N, mode):
     return rows
 
 
+#- ---------------------------------------------------------------
+#- The framed family: one frame, fewer connected stripes.
+#-
+#- RPPO4, RPPO2 and RPPO1 are all the RPPO4 outline. Only the number
+#- of stripes that carry current differs; the rest stay as poly of the
+#- same pitch, so the cell keeps one footprint, one guard and one
+#- surrounding pattern whatever its value. That is worth more than the
+#- area it costs: a resistor's neighbours are what it matches against.
+#-
+#- Active stripes are always an EVEN count and always adjacent, so the
+#- current goes down one stripe and back up the next. An odd count
+#- would leave a net direction along the poly, and any gradient along
+#- that direction stops cancelling -- which is the reason a three
+#- stripe tile was not used to make stacking easy.
+#-
+#- RPPO1 is the exception and cannot be otherwise: one unit of
+#- resistance is one stripe, and one stripe has a direction. The pair
+#- of stripes it does use is wired down-and-back and shorted at the
+#- far end, so the current still reverses; the price is that half the
+#- pair carries it.
+FRAME = 4
+
+
+def _framed_stripes(units):
+    """Which of the frame's stripes carry current, for a given value.
+
+    Centred in the frame, so what sits either side of the active
+    stripes is the same on both sides.
+    """
+    if units == 4:
+        return [0, 1, 2, 3]
+    if units == 2:
+        return [1, 2]
+    if units == 1:
+        #- One unit of resistance is one stripe, and one stripe has a
+        #- direction: the current does not reverse, so a gradient along
+        #- the poly stops cancelling. It cannot be fixed with two
+        #- stripes -- in series they are 2 units, in parallel a half.
+        #- The balanced form needs all four, as two series pairs in
+        #- parallel, and that wants N to reach the outer two stripes
+        #- while P holds the inner two, which do not both fit on the one
+        #- free metal row above the poly. It needs an M2 jumper, which
+        #- this family does not use yet.
+        return [1]
+    raise ValueError(f"no framed layout for {units} units")
+
+
+def _framed_m1_rows(units):
+    cols = _res_cell_cols(FRAME)
+    sc = _stripe_cols(FRAME)
+    act = _framed_stripes(units)
+    rows = []
+    for r in range(RES_ROWS):
+        row = ["-"] * cols
+        if r == 0:
+            if units == 4:
+                row[sc[0]] = "N"
+                for c in range(sc[1], sc[2] + 1):
+                    row[c] = "X"
+                row[sc[3]] = "P"
+            elif units == 2:
+                row[sc[act[0]]] = "N"
+                row[sc[act[1]]] = "P"
+            elif units == 1:
+                row[sc[act[0]]] = "N"
+        elif r in (1, 2, 3):
+            for i in act:
+                row[sc[i]] = "X"
+        elif r in (RES_ROWS - 2, RES_ROWS - 1):
+            if units == 4:
+                for k in (0, 2):
+                    for c in range(sc[k], sc[k + 1] + 1):
+                        row[c] = "X"
+            elif units == 1:
+                row[sc[act[0]]] = "P"
+            else:
+                for c in range(sc[act[0]], sc[act[1]] + 1):
+                    row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _framed_por_rows(units):
+    cols = _res_cell_cols(FRAME)
+    act = set(_stripe_cols(FRAME)[i] for i in _framed_stripes(units))
+    rows = ["-" * cols, "-" * cols]
+    for _ in range(RES_ROWS - 2):
+        row = ["-"] * cols
+        for c in act:
+            row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _framed_dmypo_rows(units):
+    """Edge dummies, plus every frame stripe this value does not use."""
+    cols = _res_cell_cols(FRAME)
+    left, right = _inner_range(FRAME)
+    sc = _stripe_cols(FRAME)
+    act = set(_framed_stripes(units))
+    idle = [sc[i] for i in range(FRAME) if i not in act]
+    rows = ["-" * cols, "-" * cols]
+    for _ in range(RES_ROWS - 2):
+        row = ["-"] * cols
+        row[left] = "X"
+        row[right] = "X"
+        for c in idle:
+            row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _framed_cpoxr_rows(units):
+    cols = _res_cell_cols(FRAME)
+    act = [_stripe_cols(FRAME)[i] for i in _framed_stripes(units)]
+    rows = []
+    for r in range(RES_ROWS):
+        row = ["-"] * cols
+        if r in (2, 3, RES_ROWS - 2, RES_ROWS - 1):
+            for c in act:
+                row[c] = "X"
+        rows.append("".join(row))
+    return rows
+
+
+def _build_framed(name, units):
+    cell = _build_resistor(name, FRAME, "S")
+    cell["fillCoordinatesFromStrings"] = [
+        ["POR"]   + _framed_por_rows(units),
+        ["DMYPO"] + _framed_dmypo_rows(units),
+        ["CPOXR"] + _framed_cpoxr_rows(units),
+        ["M1"]    + _framed_m1_rows(units),
+    ]
+    return cell
+
+
 def _build_resistor(name, N, mode):
     return {
         "name": name,
@@ -588,9 +724,20 @@ def _build_wrapper(name, inner_cell):
 #- an odd count off the ten column multiple is off the placement unit --
 #- 3 stripes is 5.76 um, and the counts that land are 4, 9, 14, 19.
 
+#- The framed family: same outline, 4 / 2 / 1 units.
+#- RPPO1 is not here, and cannot be built in this family. One unit of
+#- resistance is one stripe; two stripes are 2 units in series and half
+#- a unit in parallel, so there is no two stripe wiring that makes one.
+#- And a single stripe is illegal: its RPM marker grows to just under
+#- the 1.27 um rpm.1 minimum -- measured, REYATR_RPPO1_TOP failed on
+#- exactly that rule, which is also why the flat family starts at two.
+#- The one legal balanced form is all four stripes as two series pairs
+#- in parallel, which needs N on the outer two stripes while P holds the
+#- inner two. Both will not fit on the single free metal row above the
+#- poly, so it wants an M2 jumper this family does not use yet.
+FRAMED_VARIANTS = [("RPPO4", 4), ("RPPO2", 2)]
+
 RESISTOR_VARIANTS = [
-    ("RPPO2",   2,  "S"),
-    ("RPPO4",   4,  "S"),
     ("RPPO8",   8,  "S"),
     ("RPPO16", 16,  "S"),
 #    ("RPPO_P2",   2,  "P"),
@@ -603,6 +750,9 @@ RESISTOR_VARIANTS = [
 def write_resistors():
     cells = []
     # 1. Resistor cells
+    for name, units in FRAMED_VARIANTS:
+        cells.append(_build_framed(name, units))
+        cells.append(_build_wrapper(f"{name}_TOP", name))
     for name, N, mode in RESISTOR_VARIANTS:
         cells.append(_build_resistor(name, N, mode))
     # 2. Composite wrappers that ring each bare resistor with a guard
