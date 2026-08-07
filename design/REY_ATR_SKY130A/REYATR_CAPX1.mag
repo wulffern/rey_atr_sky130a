@@ -3,24 +3,24 @@ tech sky130A
 magscale 1 2
 timestamp 1786053600
 << checkpaint >>
-rect 0 0 1600 1120
+rect 0 0 1600 1600
 << m3 >>
 rect 0 0 1600 100
 rect 0 0 1600 100
-rect 0 0 1600 1120
+rect 0 0 1600 1600
 << m4 >>
 rect 0 0 1600 100
 rect 0 0 1600 100
-rect 0 0 1600 1120
+rect 0 0 1600 1600
 << mimcap >>
-rect 320 60 1280 1060
+rect 320 300 1280 1300
 << mimcapcontact >>
-rect 350 80 1250 1040
+rect 350 320 1250 1280
 << labels >>
 flabel m3 s 0 0 1600 100 0 FreeSans 400 0 0 0 A
 port 1 nsew signal bidirectional
 flabel m4 s 0 0 1600 100 0 FreeSans 400 0 0 0 B
 port 2 nsew signal bidirectional
 << properties >>
-string FIXED_BBOX 0 0 1600 1120
+string FIXED_BBOX 0 0 1600 1600
 << end >>
