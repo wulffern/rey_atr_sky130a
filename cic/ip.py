@@ -385,7 +385,11 @@ RESISTOR_BOUNDARY_YOFFSET = 10  # same, at the PMOS->resistor seam in the displa
 # 0.48 um poly.9 spacing and clips the poly contacts below the 2.0 um
 # licon.1c length.
 
-RES_ROWS = 12
+#- 11 rows of 1.2 um is 12.0 um, which is three transistor rows exactly.
+#- 12 rows gave 13.2, which is 3.3 of them, so a resistor could never
+#- line up with the column beside it. With GUARD_W's 2.0 um a side the
+#- guarded cell is 16.0 um, four rows, and abuts an NMOS stack.
+RES_ROWS = 11
 GUARD_W = 3  # guard ring width, in grid units, passed to addGuard
 
 
@@ -497,7 +501,12 @@ def _build_resistor(name, N, mode):
         #- what produced two errors per stripe. x3 gives 1.2 um per row,
         #- the same row height jnw_tr's RES family lands on
         "afterNew": {
-            "horizontalGridMultiplier": 1.125,
+            #- 1.25 and not 1.125: the stripe pitch becomes 0.40 um,
+            #- which is the placement unit, so every resistor width is a
+            #- whole number of units by construction rather than by
+            #- picking unit counts. 0.36 was the DRC minimum, not a
+            #- target, and the stripe is 11% wider for it.
+            "horizontalGridMultiplier": 1.25,
             "verticalGridMultiplier": 3,
         },
         "beforePlace": {
