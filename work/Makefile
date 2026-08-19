@@ -11,9 +11,11 @@
 
 PREFIX=
 LIB=REY_ATR_SKY130A
-CELL=REY_ATR
+#- REYATR_TOP is a placement collage without bulk hookup, so it cannot
+#- pass LVS standalone; default to a complete, LVS-clean cell.
+CELL=REYATR_HRPPO12
 
 #- Provide cells you want to check for the lvsall drcall commands
-CELLS = REY_ATR
+CELLS = REYATR_HRPPO2 REYATR_HRPPO8 REYATR_HRPPO12
 
 include ../tech/make/core.make

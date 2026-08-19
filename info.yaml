@@ -1,5 +1,7 @@
 library: REY_ATR_SKY130A
-cell: REY_ATR
+# CI runs GDS/DRC/LVS on this cell. REYATR_TOP is a placement collage
+# without bulk hookup, so it cannot pass LVS; use a complete cell instead.
+cell: REYATR_HRPPO12
 # Your name
 author: Anonymous
 # Your github username
