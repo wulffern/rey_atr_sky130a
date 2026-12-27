@@ -4,43 +4,49 @@
 [![DOCS](../../actions/workflows/docs.yaml/badge.svg)](../../actions/workflows/docs.yaml)
 
 # Who
-wulff
+
+Carsten Wulff
 
 # Why
 
-<explain why you made this module>
+A transistor library for SKY130A. Regular transistors are easy to place and
+route, and you only need to learn a few of them.
+
+It is the successor of [jnw_atr_sky130A](https://github.com/analogicus/jnw_atr_sky130A).
 
 # How
 
-<explain short how you made this module>
+NCH is an NMOS, and PCH is a PMOS. LVT has a low threshold voltage. The width is
+set by the number of contacts, 2C to 11C. The length is a multiple of the
+minimum, 1F2 is 1.2 times and 5F0 is 5 times.
 
+REYATR_NCH_2C1F2 is an NMOS with 2 contacts on drain and source and a gate that
+is 1.2 times the shortest one.
+
+![](media/REYATR_NCH_2C1F2.svg)
+
+REYATR_NCH_2C5F0 has the same width, and a gate that is 5 times the shortest one.
+
+![](media/REYATR_NCH_2C5F0.svg)
+
+See [Transistors](https://analogicus.com/rey_atr_sky130a/transistors.html) for
+the current, gate voltage and gain of all of them.
 
 # What
 
+| What        | Where |
+| :----       | :---- |
+| Schematics, symbols and layout | `design/REY_ATR_SKY130A/` |
+| Testbench for the transistors  | `sim/MOS/` |
 
-| What            |        Cell/Name |
-| :----           |  :----:       |
-| Schematic       | design/REY_ATR_SKY130A/REY_ATR.sch |
-| Layout          | design/REY_ATR_SKY130A/REY_ATR.mag |
+The library also has resistors and a capacitor.
 
+# Simulate
 
+```bash
+cd sim/MOS
+make all
+```
 
-# Signal interface
-
-
-| Signal       | Direction | Domain  | Description                               |
-| :---         | :---:     | :---:   | :---                                      |
-| VDD_1V8      | Input     | VDD_1V8 | Main supply                               |
-| OSC_TEMP_1V8 | Output    | VDD_1V8 | Temperature dependent oscillation frequency|
-| PWRUP_1V8    | Input     | VDD_1V8 | Power up the circuit
-| VSS          | Input     | Ground  |                                           |
-
-
-# Key parameters
-
-
-| Parameter           | Min     | Typ             | Max     | Unit  |
-| :---                | :---:   | :---:           | :---:   | :---: |
-| Technology          |         | Skywater 130 nm |         |       |
-| AVDD                | 1.7     | 1.8             | 1.9     | V     |
-| Temperature         | -40     | 27              | 125     | C     |
+It sweeps all the transistors, in typical, the corners and 50 Monte-Carlo runs,
+and writes the web pages in `documents/`. It takes less than a minute.

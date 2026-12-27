@@ -1,0 +1,8 @@
+options:
+  useTmpDir: False
+  sha: True
+corner:
+  Sch: ''
+ngspice:
+  library: REY_ATR_SKY130A
+  cell: MOS
