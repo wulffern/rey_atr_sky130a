@@ -1,8 +1,7 @@
 ---
 layout: page
+title: "NCH, short (1F2)"
 ---
-
-# NCH, short (1F2)
 
 [All transistors](transistors.html)
 

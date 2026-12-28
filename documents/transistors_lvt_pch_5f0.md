@@ -1,8 +1,7 @@
 ---
 layout: page
+title: "LVT PCH, long (5F0)"
 ---
-
-# LVT PCH, long (5F0)
 
 [All transistors](transistors.html)
 

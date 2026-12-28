@@ -213,9 +213,8 @@ example 15, to see how much current each of them takes.
 def page(f, k, title, rows):
     s = f"""---
 layout: page
+title: "{title}"
 ---
-
-# {title}
 
 [All transistors](transistors.html)
 

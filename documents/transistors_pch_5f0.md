@@ -1,8 +1,7 @@
 ---
 layout: page
+title: "PCH, long (5F0)"
 ---
-
-# PCH, long (5F0)
 
 [All transistors](transistors.html)
 
