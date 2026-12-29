@@ -728,6 +728,106 @@
       }
     },
     {
+      "name": "RES_36CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx-----------------------------------------------xxx",
+          "xxx-----------------------------------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "-----------------------------------------------------"
+        ],
+        [
+          "M1",
+          "xxx-----------------------------------------------xxx",
+          "xxx-----------------------------------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxBxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "-----------------------------------------------------"
+        ],
+        [
+          "PTAPC",
+          "-----------------------------------------------------",
+          "-----------------------------------------------------",
+          "-----------------------------------------------------",
+          "----xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-----",
+          "-----------------------------------------------------",
+          "-----------------------------------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "RES_36CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "-----------------------------------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx-----------------------------------------------xxx",
+          "xxx-----------------------------------------------xxx"
+        ],
+        [
+          "M1",
+          "-----------------------------------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxBxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx-----------------------------------------------xxx",
+          "xxx-----------------------------------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "-----------------------------------------------------",
+          "-----------------------------------------------------",
+          "----xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx----",
+          "-----------------------------------------------------",
+          "-----------------------------------------------------",
+          "-----------------------------------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
       "name": "RESABUTR",
       "class": "Layout::LayoutDigitalCell",
       "boundaryIgnoreRouting": 0,

@@ -1,0 +1,23 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1794438000
+<< checkpaint >>
+rect 0 0 1600 11200
+<< locali >>
+rect -96 760 96 840
+rect -96 7160 96 7240
+use REYATR_BRICKN5 XA1 
+transform 1 0 0 0 1 0
+box 0 0 1600 4800
+use REYATR_BRICKP5 XA2 
+transform 1 0 0 0 1 6400
+box 0 6400 1600 11200
+<< labels >>
+flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 BN
+port 1 nsew signal bidirectional
+flabel locali s -96 7160 96 7240 0 FreeSans 400 0 0 0 BP
+port 2 nsew signal bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 11200
+<< end >>

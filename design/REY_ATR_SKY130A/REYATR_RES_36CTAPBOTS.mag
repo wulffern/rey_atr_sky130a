@@ -1,0 +1,32 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1794438000
+<< checkpaint >>
+rect 0 0 3200 400
+<< ptap >>
+rect -96 40 3296 120
+rect -96 120 3296 200
+rect -96 200 3296 280
+rect -96 280 96 360
+rect 3104 280 3296 360
+rect -96 360 96 440
+rect 3104 360 3296 440
+<< locali >>
+rect -96 40 3296 120
+rect -96 120 3296 200
+rect -96 200 3296 280
+rect -96 200 3296 280
+rect -96 280 96 360
+rect 3104 280 3296 360
+rect -96 360 96 440
+rect 3104 360 3296 440
+<< ptapc >>
+rect 160 120 2976 200
+<< pwell >>
+rect -184 -128 3384 528
+<< labels >>
+flabel locali s -96 200 3296 280 0 FreeSans 400 0 0 0 B
+<< properties >>
+string FIXED_BBOX 0 0 3200 400
+<< end >>

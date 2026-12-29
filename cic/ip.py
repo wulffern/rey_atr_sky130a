@@ -239,7 +239,26 @@ def variants_for_type(t):
     ]
 
 
-def tap_name(t, c, is_top):
+#- The brick grid. A column is tap + N device rows + tap. With the
+#- 2.4 um tap that is 4N + 4.8, which is 1.2 rows of overhead and can
+#- never equal a cap bank (8M): N = 2M - 1.2 has no solution. A 2.0 um
+#- tap makes the overhead exactly ONE device row, so a column of an odd
+#- number of devices is 4(N + 1) = 8, 16, 24, 32 -- a whole number of
+#- caps, and every block lands on a square BRICK_UM grid.
+#-
+#- The short tap is a second cell beside the 2.4 um one, never a
+#- replacement: every design that exists was placed on the 2.4 tap and
+#- must regenerate unchanged. It is the same pattern with one of the two
+#- empty outer rows dropped, so the strap, the contacts and the wall rows
+#- that merge with the device are untouched. What is left of the empty
+#- rows puts the straps of two stacked columns 0.400 apart, where the
+#- 2.4 um pair leaves 1.200.
+BRICK_UM = 8.0
+TAP_SHORT_H_UM = 2.0
+SHORT_TAP_SUFFIX = "S"
+
+
+def tap_name(t, c, is_top, short=False):
     """Name of the tap cell that belongs to <t>CH_<c>C* devices.
 
     cicpy derives the tap of a stack from the device cell name: it
@@ -251,10 +270,10 @@ def tap_name(t, c, is_top):
     One tap pair per contact count keeps that lookup honest. The cells
     are uniform width, so the pairs are identical apart from the name.
     """
-    return f"{t}CH_{c}CTAP{'TOP' if is_top else 'BOT'}"
+    return f"{t}CH_{c}CTAP{'TOP' if is_top else 'BOT'}{SHORT_TAP_SUFFIX if short else ''}"
 
 
-def build_shared_tap(t, is_top, abstract_cells, name, c=None):
+def build_shared_tap(t, is_top, abstract_cells, name, c=None, short=False):
     """Build a TAPTOP/TAPBOT for one transistor type ('P' or 'N').
 
     For t='P' the cell carries the PMOS body tap (NTAP + NTAPC from
@@ -270,6 +289,8 @@ def build_shared_tap(t, is_top, abstract_cells, name, c=None):
     #- and puts an 8.32 um tap on a 5.76 um column the moment they are not
     c = TARGET_C if c is None else c
     layers = [expand_layer(le, c, c) for le in src["fillCoordinatesFromStrings"]]
+    if short:
+        layers = [_drop_outer_row(le, is_top, name) for le in layers]
     cell = {
         "name": name,
         "class": src.get("class", "cIcCore::PatternTile"),
@@ -290,6 +311,32 @@ def build_shared_tap(t, is_top, abstract_cells, name, c=None):
     #- their own B port on, in the middle of the horizontal strap.
     _mark_body_port(layers)
     return cell
+
+
+def _drop_outer_row(entry, is_top, name):
+    """One layer of a tap pattern without its outermost row.
+
+    The strings run top to bottom, and the outer edge of a tap is the
+    one away from the devices: the last string of a TAPBOT, the first of
+    a TAPTOP. A pattern of R strings is R - 1 rows tall because the
+    first and the last straddle the box edge, so 7 strings is 2.4 um and
+    6 is 2.0.
+
+    Raises if the row is not empty. Dropping paint would not shrink the
+    tap, it would cut the strap, and nothing downstream would say so.
+    """
+    rows = entry[1:]
+    want = round(TAP_SHORT_H_UM / GRID_UM) + 1
+    if len(rows) != want + 1:
+        raise ValueError(
+            f"{name}: {entry[0]} has {len(rows)} rows, expected {want + 1} "
+            f"to shorten to {TAP_SHORT_H_UM} um")
+    outer = rows[0] if is_top else rows[-1]
+    if set(outer) != {"-"}:
+        raise ValueError(
+            f"{name}: outer row of {entry[0]} is {outer!r}, not empty")
+    kept = rows[1:] if is_top else rows[:-1]
+    return [entry[0]] + kept
 
 
 def _mark_body_port(layers, port="B", layer="M1"):
@@ -1532,6 +1579,12 @@ def _build_hrow_frame(abstract_cells):
     per_row = len(HROW_ACTIVE)
     for rows in (1, 4, 6):
         out.append(column(f"HRPPO{rows * per_row}", rows))
+    #- the brick grid's 2.0 um taps, see BRICK_UM. Appended, so every
+    #- cell above keeps its place in the file.
+    out.append(build_shared_tap("N", False, abstract_cells,
+                                tap_bot + SHORT_TAP_SUFFIX, C, short=True))
+    out.append(build_shared_tap("N", True, abstract_cells,
+                                tap_top + SHORT_TAP_SUFFIX, C, short=True))
     return out
 
 
@@ -1573,6 +1626,135 @@ def _build_abut_tests():
             ".ends",
         ]),
     ]
+
+
+# --- Brick grid regression ----------------------------------------------
+#
+# The claim is that a column on the 2.0 um tap with an odd number of
+# rows is a whole number of BRICK_UM squares, so transistor columns,
+# resistor columns and cap banks stack and abut without a remainder.
+# These cells are that claim built, and cic/post.py is what checks it:
+# box sizes, that the guard ring is one piece of M1 all the way round,
+# and that B is a port on it. RESABUTR read 0 DRC and proved nothing
+# because nothing asserted what it was for -- these do not get to.
+
+BRICK_ROWS = 5                  # the commonest column in the designs
+
+
+def brick_names():
+    """Every brick regression cell, unprefixed, with what it must measure.
+
+    name -> (width, height) in um. post.py reads this, so a cell cannot
+    be added here without being checked there.
+    """
+    col = (BRICK_ROWS + 1) * DEV_H_UM
+    return {
+        "BRICKN5": (8.0, col),
+        "BRICKP5": (8.0, col),
+        "BRICKR5": (16.0, col),
+        "BRICKC3": (8.0, col),
+        "BRICKH": (32.0, col),
+        "BRICKVNN": (8.0, 2 * col),
+        "BRICKVPP": (8.0, 2 * col),
+        "BRICKVNP": (8.0, 2 * col + BRICK_UM),
+        "BRICKVPN": (8.0, 2 * col + BRICK_UM),
+    }
+
+
+def build_brick_tests():
+    def tile(name, spice, ports):
+        return {
+            "name": name,
+            "class": "Layout::LayoutDigitalCell",
+            #- 1, as in _build_hrow_frame's column: the ring overhangs
+            #- the box and a port rect on it would otherwise widen it
+            #- off the grid
+            "boundaryIgnoreRouting": 1,
+            "composite": 1,
+            "spice": spice,
+            "afterRoute": {"addPortOnRects": ports},
+            "afterPaint": {"resetOrigin": 1},
+        }
+
+    n = BRICK_ROWS
+    cells = []
+
+    def mos_ports(tag=""):
+        return [f"{p}{tag}{i}" for i in range(n) for p in "DGS"]
+
+    def mos(name, t):
+        dev = f"{t}CH_{TARGET_C}C5F0"
+        rows = [f"XA{i + 2} D{i} G{i} S{i} B {dev}" for i in range(n)]
+        return tile(name, [
+            f".subckt {name} {' '.join(mos_ports())} B",
+            f"XA1 {tap_name(t, TARGET_C, False, short=True)}",
+            *rows,
+            f"XA{n + 2} {tap_name(t, TARGET_C, True, short=True)}",
+            ".ends",
+        ], [[p, "M1"] for p in mos_ports()] + [["B", "M1"]])
+
+    cells.append(mos("BRICKN5", "N"))
+    cells.append(mos("BRICKP5", "P"))
+
+    C = HROW_FRAME_C
+    row_cell = f"RES_{C}C{len(HROW_ACTIVE)}F0"
+    res_ports = [f"{p}{i}" for i in range(n) for p in "PN"]
+    cells.append(tile("BRICKR5", [
+        f".subckt BRICKR5 {' '.join(res_ports)} B",
+        f"XA1 RES_{C}CTAPBOT{SHORT_TAP_SUFFIX}",
+        *[f"XA{i + 2} N{i} P{i} B {row_cell}" for i in range(n)],
+        f"XA{n + 2} RES_{C}CTAPTOP{SHORT_TAP_SUFFIX}",
+        ".ends",
+    ], [[p, "M1"] for p in res_ports] + [["B", "M1"]]))
+
+    ncap = round((n + 1) * DEV_H_UM / BRICK_UM)
+    cap_ports = [f"{p}{i}" for i in range(ncap) for p in "AB"]
+    cells.append(tile("BRICKC3", [
+        f".subckt BRICKC3 {' '.join(cap_ports)}",
+        *[f"XA{i + 1} A{i} B{i} CAPX1" for i in range(ncap)],
+        ".ends",
+    ], [[f"A{i}", "M4"] for i in range(ncap)] + [[f"B{i}", "M5"] for i in range(ncap)]))
+
+    #- side by side: a transistor column, a resistor column and a cap
+    #- bank, all the same height with no offsets. The two rings share
+    #- one B, which is only true if they merge at the seam.
+    cap_h = [f"C{p}" for p in cap_ports]
+    cells.append(tile("BRICKH", [
+        f".subckt BRICKH {' '.join(mos_ports() + res_ports + cap_h)} B",
+        f"XA1 {' '.join(mos_ports())} B BRICKN5",
+        f"XB1 {' '.join(res_ports)} B BRICKR5",
+        f"XC1 {' '.join(cap_h)} BRICKC3",
+        ".ends",
+    ], [[p, "M1"] for p in mos_ports() + res_ports] + [["B", "M1"]]
+       + [[p, "M4"] for p in cap_h if p[1] == "A"]
+       + [[p, "M5"] for p in cap_h if p[1] == "B"]))
+
+    #- One over the other, every type against every type. No ports but
+    #- the bodies: these exist for DRC and for post.py to measure the
+    #- seam.
+    #-
+    #- Same type abuts. Opposite types do not, and no tap height fixes
+    #- that: the well is drawn 0.640 past the box (the 0.44 enclosure
+    #- plus the half row the pattern overhangs), so an N column's pwell
+    #- and a P column's nwell overlap by 1.280 at a shared edge --
+    #- measured, "Can't overlap those layers" x2 at zero gap. It is the
+    #- seam PMOS_BOUNDARY_YOFFSET already opens in TOP. On the grid the
+    #- gap is one whole unit, which is the routing channel a design puts
+    #- between an N row and a P row anyway.
+    gap = round(BRICK_UM / GRID_UM)
+    for name, lo, hi in (("BRICKVNN", "N", "N"), ("BRICKVPP", "P", "P"),
+                         ("BRICKVNP", "N", "P"), ("BRICKVPN", "P", "N")):
+        same = lo == hi
+        b_lo, b_hi = ("B", "B") if same else (f"B{lo}", f"B{hi}")
+        body = "B" if same else f"B{lo} B{hi}"
+        cells.append(tile(name, [
+            f".subckt {name} {body}",
+            f"XA1 {' '.join(mos_ports('A'))} {b_lo} BRICK{lo}5",
+            f"XA2 {' '.join(mos_ports('B'))} {b_hi} BRICK{hi}5"
+            + ("" if same else f" yoffset={gap}"),
+            ".ends",
+        ], [[b, "M1"] for b in body.split()]))
+    return cells
 
 
 def resistor_wrapper_names():
@@ -1661,6 +1843,16 @@ def main():
             cells_list.append(f"{base}1F2")
             cells_list.append(f"{base}5F0")
 
+    #- The brick grid's 2.0 um taps, one pair per type and contact
+    #- count for the same reason the 2.4 um ones are: the name is how
+    #- cicpy finds them. After the devices, so nothing that exists moves.
+    for t in TYPES:
+        for c in CONTACTS:
+            for is_top in (False, True):
+                cells_out.append(build_shared_tap(
+                    t, is_top, abstract_cells,
+                    tap_name(t, c, is_top, short=True), TARGET_C, short=True))
+
     write_resistors(abstract_cells)
 
     out = {"cells": cells_out}
@@ -1677,7 +1869,7 @@ def main():
     # wrappers in resistors_uniform.json), so write it to a separate
     # file that ip.json includes last.
     with open(TOP_OUT_PATH, "w") as f:
-        json.dump({"cells": [combined_top_spice()]}, f, indent=2)
+        json.dump({"cells": [*build_brick_tests(), combined_top_spice()]}, f, indent=2)
 
     
 

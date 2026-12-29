@@ -1,0 +1,98 @@
+ Netlist File
+ REYATR_BRICKVPN
+ DA0
+XA1/D0
+
+ GA0
+XA1/G0
+
+ SA0
+XA1/S0
+
+ DA1
+XA1/D1
+
+ GA1
+XA1/G1
+
+ SA1
+XA1/S1
+
+ DA2
+XA1/D2
+
+ GA2
+XA1/G2
+
+ SA2
+XA1/S2
+
+ DA3
+XA1/D3
+
+ GA3
+XA1/G3
+
+ SA3
+XA1/S3
+
+ DA4
+XA1/D4
+
+ GA4
+XA1/G4
+
+ SA4
+XA1/S4
+
+ BP
+XA1/B
+
+ DB0
+XA2/D0
+
+ GB0
+XA2/G0
+
+ SB0
+XA2/S0
+
+ DB1
+XA2/D1
+
+ GB1
+XA2/G1
+
+ SB1
+XA2/S1
+
+ DB2
+XA2/D2
+
+ GB2
+XA2/G2
+
+ SB2
+XA2/S2
+
+ DB3
+XA2/D3
+
+ GB3
+XA2/G3
+
+ SB3
+XA2/S3
+
+ DB4
+XA2/D4
+
+ GB4
+XA2/G4
+
+ SB4
+XA2/S4
+
+ BN
+XA2/B
+

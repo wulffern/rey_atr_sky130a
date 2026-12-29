@@ -1,6 +1,542 @@
 {
   "cells": [
     {
+      "name": "BRICKN5",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKN5 D0 G0 S0 D1 G1 S1 D2 G2 S2 D3 G3 S3 D4 G4 S4 B",
+        "XA1 NCH_11CTAPBOTS",
+        "XA2 D0 G0 S0 B NCH_11C5F0",
+        "XA3 D1 G1 S1 B NCH_11C5F0",
+        "XA4 D2 G2 S2 B NCH_11C5F0",
+        "XA5 D3 G3 S3 B NCH_11C5F0",
+        "XA6 D4 G4 S4 B NCH_11C5F0",
+        "XA7 NCH_11CTAPTOPS",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "D0",
+            "M1"
+          ],
+          [
+            "G0",
+            "M1"
+          ],
+          [
+            "S0",
+            "M1"
+          ],
+          [
+            "D1",
+            "M1"
+          ],
+          [
+            "G1",
+            "M1"
+          ],
+          [
+            "S1",
+            "M1"
+          ],
+          [
+            "D2",
+            "M1"
+          ],
+          [
+            "G2",
+            "M1"
+          ],
+          [
+            "S2",
+            "M1"
+          ],
+          [
+            "D3",
+            "M1"
+          ],
+          [
+            "G3",
+            "M1"
+          ],
+          [
+            "S3",
+            "M1"
+          ],
+          [
+            "D4",
+            "M1"
+          ],
+          [
+            "G4",
+            "M1"
+          ],
+          [
+            "S4",
+            "M1"
+          ],
+          [
+            "B",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKP5",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKP5 D0 G0 S0 D1 G1 S1 D2 G2 S2 D3 G3 S3 D4 G4 S4 B",
+        "XA1 PCH_11CTAPBOTS",
+        "XA2 D0 G0 S0 B PCH_11C5F0",
+        "XA3 D1 G1 S1 B PCH_11C5F0",
+        "XA4 D2 G2 S2 B PCH_11C5F0",
+        "XA5 D3 G3 S3 B PCH_11C5F0",
+        "XA6 D4 G4 S4 B PCH_11C5F0",
+        "XA7 PCH_11CTAPTOPS",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "D0",
+            "M1"
+          ],
+          [
+            "G0",
+            "M1"
+          ],
+          [
+            "S0",
+            "M1"
+          ],
+          [
+            "D1",
+            "M1"
+          ],
+          [
+            "G1",
+            "M1"
+          ],
+          [
+            "S1",
+            "M1"
+          ],
+          [
+            "D2",
+            "M1"
+          ],
+          [
+            "G2",
+            "M1"
+          ],
+          [
+            "S2",
+            "M1"
+          ],
+          [
+            "D3",
+            "M1"
+          ],
+          [
+            "G3",
+            "M1"
+          ],
+          [
+            "S3",
+            "M1"
+          ],
+          [
+            "D4",
+            "M1"
+          ],
+          [
+            "G4",
+            "M1"
+          ],
+          [
+            "S4",
+            "M1"
+          ],
+          [
+            "B",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKR5",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKR5 P0 N0 P1 N1 P2 N2 P3 N3 P4 N4 B",
+        "XA1 RES_36CTAPBOTS",
+        "XA2 N0 P0 B RES_36C2F0",
+        "XA3 N1 P1 B RES_36C2F0",
+        "XA4 N2 P2 B RES_36C2F0",
+        "XA5 N3 P3 B RES_36C2F0",
+        "XA6 N4 P4 B RES_36C2F0",
+        "XA7 RES_36CTAPTOPS",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "P0",
+            "M1"
+          ],
+          [
+            "N0",
+            "M1"
+          ],
+          [
+            "P1",
+            "M1"
+          ],
+          [
+            "N1",
+            "M1"
+          ],
+          [
+            "P2",
+            "M1"
+          ],
+          [
+            "N2",
+            "M1"
+          ],
+          [
+            "P3",
+            "M1"
+          ],
+          [
+            "N3",
+            "M1"
+          ],
+          [
+            "P4",
+            "M1"
+          ],
+          [
+            "N4",
+            "M1"
+          ],
+          [
+            "B",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKC3",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKC3 A0 B0 A1 B1 A2 B2",
+        "XA1 A0 B0 CAPX1",
+        "XA2 A1 B1 CAPX1",
+        "XA3 A2 B2 CAPX1",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "A0",
+            "M4"
+          ],
+          [
+            "A1",
+            "M4"
+          ],
+          [
+            "A2",
+            "M4"
+          ],
+          [
+            "B0",
+            "M5"
+          ],
+          [
+            "B1",
+            "M5"
+          ],
+          [
+            "B2",
+            "M5"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKH",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKH D0 G0 S0 D1 G1 S1 D2 G2 S2 D3 G3 S3 D4 G4 S4 P0 N0 P1 N1 P2 N2 P3 N3 P4 N4 CA0 CB0 CA1 CB1 CA2 CB2 B",
+        "XA1 D0 G0 S0 D1 G1 S1 D2 G2 S2 D3 G3 S3 D4 G4 S4 B BRICKN5",
+        "XB1 P0 N0 P1 N1 P2 N2 P3 N3 P4 N4 B BRICKR5",
+        "XC1 CA0 CB0 CA1 CB1 CA2 CB2 BRICKC3",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "D0",
+            "M1"
+          ],
+          [
+            "G0",
+            "M1"
+          ],
+          [
+            "S0",
+            "M1"
+          ],
+          [
+            "D1",
+            "M1"
+          ],
+          [
+            "G1",
+            "M1"
+          ],
+          [
+            "S1",
+            "M1"
+          ],
+          [
+            "D2",
+            "M1"
+          ],
+          [
+            "G2",
+            "M1"
+          ],
+          [
+            "S2",
+            "M1"
+          ],
+          [
+            "D3",
+            "M1"
+          ],
+          [
+            "G3",
+            "M1"
+          ],
+          [
+            "S3",
+            "M1"
+          ],
+          [
+            "D4",
+            "M1"
+          ],
+          [
+            "G4",
+            "M1"
+          ],
+          [
+            "S4",
+            "M1"
+          ],
+          [
+            "P0",
+            "M1"
+          ],
+          [
+            "N0",
+            "M1"
+          ],
+          [
+            "P1",
+            "M1"
+          ],
+          [
+            "N1",
+            "M1"
+          ],
+          [
+            "P2",
+            "M1"
+          ],
+          [
+            "N2",
+            "M1"
+          ],
+          [
+            "P3",
+            "M1"
+          ],
+          [
+            "N3",
+            "M1"
+          ],
+          [
+            "P4",
+            "M1"
+          ],
+          [
+            "N4",
+            "M1"
+          ],
+          [
+            "B",
+            "M1"
+          ],
+          [
+            "CA0",
+            "M4"
+          ],
+          [
+            "CA1",
+            "M4"
+          ],
+          [
+            "CA2",
+            "M4"
+          ],
+          [
+            "CB0",
+            "M5"
+          ],
+          [
+            "CB1",
+            "M5"
+          ],
+          [
+            "CB2",
+            "M5"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKVNN",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKVNN B",
+        "XA1 DA0 GA0 SA0 DA1 GA1 SA1 DA2 GA2 SA2 DA3 GA3 SA3 DA4 GA4 SA4 B BRICKN5",
+        "XA2 DB0 GB0 SB0 DB1 GB1 SB1 DB2 GB2 SB2 DB3 GB3 SB3 DB4 GB4 SB4 B BRICKN5",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "B",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKVPP",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKVPP B",
+        "XA1 DA0 GA0 SA0 DA1 GA1 SA1 DA2 GA2 SA2 DA3 GA3 SA3 DA4 GA4 SA4 B BRICKP5",
+        "XA2 DB0 GB0 SB0 DB1 GB1 SB1 DB2 GB2 SB2 DB3 GB3 SB3 DB4 GB4 SB4 B BRICKP5",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "B",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKVNP",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKVNP BN BP",
+        "XA1 DA0 GA0 SA0 DA1 GA1 SA1 DA2 GA2 SA2 DA3 GA3 SA3 DA4 GA4 SA4 BN BRICKN5",
+        "XA2 DB0 GB0 SB0 DB1 GB1 SB1 DB2 GB2 SB2 DB3 GB3 SB3 DB4 GB4 SB4 BP BRICKP5 yoffset=20",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "BN",
+            "M1"
+          ],
+          [
+            "BP",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
+      "name": "BRICKVPN",
+      "class": "Layout::LayoutDigitalCell",
+      "boundaryIgnoreRouting": 1,
+      "composite": 1,
+      "spice": [
+        ".subckt BRICKVPN BP BN",
+        "XA1 DA0 GA0 SA0 DA1 GA1 SA1 DA2 GA2 SA2 DA3 GA3 SA3 DA4 GA4 SA4 BP BRICKP5",
+        "XA2 DB0 GB0 SB0 DB1 GB1 SB1 DB2 GB2 SB2 DB3 GB3 SB3 DB4 GB4 SB4 BN BRICKN5 yoffset=20",
+        ".ends"
+      ],
+      "afterRoute": {
+        "addPortOnRects": [
+          [
+            "BP",
+            "M1"
+          ],
+          [
+            "BN",
+            "M1"
+          ]
+        ]
+      },
+      "afterPaint": {
+        "resetOrigin": 1
+      }
+    },
+    {
       "name": "TOP",
       "spice": [
         ".subckt TOP B",

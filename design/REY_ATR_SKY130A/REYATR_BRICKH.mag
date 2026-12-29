@@ -1,0 +1,118 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1794438000
+<< checkpaint >>
+rect 0 0 6400 4800
+<< locali >>
+rect 416 760 1312 840
+rect 1376 840 1440 920
+rect 288 440 1184 520
+rect 416 1560 1312 1640
+rect 1376 1640 1440 1720
+rect 288 1240 1184 1320
+rect 416 2360 1312 2440
+rect 1376 2440 1440 2520
+rect 288 2040 1184 2120
+rect 416 3160 1312 3240
+rect 1376 3240 1440 3320
+rect 288 2840 1184 2920
+rect 416 3960 1312 4040
+rect 1376 4040 1440 4120
+rect 288 3640 1184 3720
+rect 1888 760 2400 840
+rect 1888 920 2400 1000
+rect 1888 1560 2400 1640
+rect 1888 1720 2400 1800
+rect 1888 2360 2400 2440
+rect 1888 2520 2400 2600
+rect 1888 3160 2400 3240
+rect 1888 3320 2400 3400
+rect 1888 3960 2400 4040
+rect 1888 4120 2400 4200
+rect -96 760 96 840
+<< m3 >>
+rect 4880 0 6320 100
+rect 4880 1600 6320 1700
+rect 4880 3200 6320 3300
+<< m4 >>
+rect 4880 0 6320 100
+rect 4880 1600 6320 1700
+rect 4880 3200 6320 3300
+use REYATR_BRICKN5 XA1 
+transform 1 0 0 0 1 0
+box 0 0 1600 4800
+use REYATR_BRICKR5 XB1 
+transform 1 0 1600 0 1 0
+box 1600 0 4800 4800
+use REYATR_BRICKC3 XC1 
+transform 1 0 4800 0 1 0
+box 4800 0 6400 4800
+<< labels >>
+flabel locali s 416 760 1312 840 0 FreeSans 400 0 0 0 D0
+port 1 nsew signal bidirectional
+flabel locali s 1376 840 1440 920 0 FreeSans 400 0 0 0 G0
+port 2 nsew signal bidirectional
+flabel locali s 288 440 1184 520 0 FreeSans 400 0 0 0 S0
+port 3 nsew signal bidirectional
+flabel locali s 416 1560 1312 1640 0 FreeSans 400 0 0 0 D1
+port 4 nsew signal bidirectional
+flabel locali s 1376 1640 1440 1720 0 FreeSans 400 0 0 0 G1
+port 5 nsew signal bidirectional
+flabel locali s 288 1240 1184 1320 0 FreeSans 400 0 0 0 S1
+port 6 nsew signal bidirectional
+flabel locali s 416 2360 1312 2440 0 FreeSans 400 0 0 0 D2
+port 7 nsew signal bidirectional
+flabel locali s 1376 2440 1440 2520 0 FreeSans 400 0 0 0 G2
+port 8 nsew signal bidirectional
+flabel locali s 288 2040 1184 2120 0 FreeSans 400 0 0 0 S2
+port 9 nsew signal bidirectional
+flabel locali s 416 3160 1312 3240 0 FreeSans 400 0 0 0 D3
+port 10 nsew signal bidirectional
+flabel locali s 1376 3240 1440 3320 0 FreeSans 400 0 0 0 G3
+port 11 nsew signal bidirectional
+flabel locali s 288 2840 1184 2920 0 FreeSans 400 0 0 0 S3
+port 12 nsew signal bidirectional
+flabel locali s 416 3960 1312 4040 0 FreeSans 400 0 0 0 D4
+port 13 nsew signal bidirectional
+flabel locali s 1376 4040 1440 4120 0 FreeSans 400 0 0 0 G4
+port 14 nsew signal bidirectional
+flabel locali s 288 3640 1184 3720 0 FreeSans 400 0 0 0 S4
+port 15 nsew signal bidirectional
+flabel locali s 1888 760 2400 840 0 FreeSans 400 0 0 0 P0
+port 16 nsew signal bidirectional
+flabel locali s 1888 920 2400 1000 0 FreeSans 400 0 0 0 N0
+port 17 nsew signal bidirectional
+flabel locali s 1888 1560 2400 1640 0 FreeSans 400 0 0 0 P1
+port 18 nsew signal bidirectional
+flabel locali s 1888 1720 2400 1800 0 FreeSans 400 0 0 0 N1
+port 19 nsew signal bidirectional
+flabel locali s 1888 2360 2400 2440 0 FreeSans 400 0 0 0 P2
+port 20 nsew signal bidirectional
+flabel locali s 1888 2520 2400 2600 0 FreeSans 400 0 0 0 N2
+port 21 nsew signal bidirectional
+flabel locali s 1888 3160 2400 3240 0 FreeSans 400 0 0 0 P3
+port 22 nsew signal bidirectional
+flabel locali s 1888 3320 2400 3400 0 FreeSans 400 0 0 0 N3
+port 23 nsew signal bidirectional
+flabel locali s 1888 3960 2400 4040 0 FreeSans 400 0 0 0 P4
+port 24 nsew signal bidirectional
+flabel locali s 1888 4120 2400 4200 0 FreeSans 400 0 0 0 N4
+port 25 nsew signal bidirectional
+flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 B
+port 32 nsew signal bidirectional
+flabel m3 s 4880 0 6320 100 0 FreeSans 400 0 0 0 CA0
+port 26 nsew signal bidirectional
+flabel m3 s 4880 1600 6320 1700 0 FreeSans 400 0 0 0 CA1
+port 28 nsew signal bidirectional
+flabel m3 s 4880 3200 6320 3300 0 FreeSans 400 0 0 0 CA2
+port 30 nsew signal bidirectional
+flabel m4 s 4880 0 6320 100 0 FreeSans 400 0 0 0 CB0
+port 27 nsew signal bidirectional
+flabel m4 s 4880 1600 6320 1700 0 FreeSans 400 0 0 0 CB1
+port 29 nsew signal bidirectional
+flabel m4 s 4880 3200 6320 3300 0 FreeSans 400 0 0 0 CB2
+port 31 nsew signal bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 6400 4800
+<< end >>

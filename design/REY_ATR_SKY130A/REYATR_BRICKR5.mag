@@ -1,0 +1,65 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1794438000
+<< checkpaint >>
+rect 0 0 3200 4800
+<< locali >>
+rect 288 760 800 840
+rect 288 920 800 1000
+rect 288 1560 800 1640
+rect 288 1720 800 1800
+rect 288 2360 800 2440
+rect 288 2520 800 2600
+rect 288 3160 800 3240
+rect 288 3320 800 3400
+rect 288 3960 800 4040
+rect 288 4120 800 4200
+rect -96 1000 96 1080
+use REYATR_RES_36CTAPBOTS XA1 
+transform 1 0 0 0 1 0
+box 0 0 3200 400
+use REYATR_RES_36C2F0 XA2 
+transform 1 0 0 0 1 400
+box 0 400 3200 1200
+use REYATR_RES_36C2F0 XA3 
+transform 1 0 0 0 1 1200
+box 0 1200 3200 2000
+use REYATR_RES_36C2F0 XA4 
+transform 1 0 0 0 1 2000
+box 0 2000 3200 2800
+use REYATR_RES_36C2F0 XA5 
+transform 1 0 0 0 1 2800
+box 0 2800 3200 3600
+use REYATR_RES_36C2F0 XA6 
+transform 1 0 0 0 1 3600
+box 0 3600 3200 4400
+use REYATR_RES_36CTAPTOPS XA7 
+transform 1 0 0 0 1 4400
+box 0 4400 3200 4800
+<< labels >>
+flabel locali s 288 760 800 840 0 FreeSans 400 0 0 0 P0
+port 1 nsew signal bidirectional
+flabel locali s 288 920 800 1000 0 FreeSans 400 0 0 0 N0
+port 2 nsew signal bidirectional
+flabel locali s 288 1560 800 1640 0 FreeSans 400 0 0 0 P1
+port 3 nsew signal bidirectional
+flabel locali s 288 1720 800 1800 0 FreeSans 400 0 0 0 N1
+port 4 nsew signal bidirectional
+flabel locali s 288 2360 800 2440 0 FreeSans 400 0 0 0 P2
+port 5 nsew signal bidirectional
+flabel locali s 288 2520 800 2600 0 FreeSans 400 0 0 0 N2
+port 6 nsew signal bidirectional
+flabel locali s 288 3160 800 3240 0 FreeSans 400 0 0 0 P3
+port 7 nsew signal bidirectional
+flabel locali s 288 3320 800 3400 0 FreeSans 400 0 0 0 N3
+port 8 nsew signal bidirectional
+flabel locali s 288 3960 800 4040 0 FreeSans 400 0 0 0 P4
+port 9 nsew signal bidirectional
+flabel locali s 288 4120 800 4200 0 FreeSans 400 0 0 0 N4
+port 10 nsew signal bidirectional
+flabel locali s -96 1000 96 1080 0 FreeSans 400 0 0 0 B
+port 11 nsew signal bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 3200 4800
+<< end >>

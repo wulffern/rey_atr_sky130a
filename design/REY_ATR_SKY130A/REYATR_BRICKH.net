@@ -1,0 +1,99 @@
+ Netlist File
+ REYATR_BRICKH
+ D0
+XA1/D0
+
+ G0
+XA1/G0
+
+ S0
+XA1/S0
+
+ D1
+XA1/D1
+
+ G1
+XA1/G1
+
+ S1
+XA1/S1
+
+ D2
+XA1/D2
+
+ G2
+XA1/G2
+
+ S2
+XA1/S2
+
+ D3
+XA1/D3
+
+ G3
+XA1/G3
+
+ S3
+XA1/S3
+
+ D4
+XA1/D4
+
+ G4
+XA1/G4
+
+ S4
+XA1/S4
+
+ B
+XA1/B
+XB1/B
+
+ P0
+XB1/P0
+
+ N0
+XB1/N0
+
+ P1
+XB1/P1
+
+ N1
+XB1/N1
+
+ P2
+XB1/P2
+
+ N2
+XB1/N2
+
+ P3
+XB1/P3
+
+ N3
+XB1/N3
+
+ P4
+XB1/P4
+
+ N4
+XB1/N4
+
+ CA0
+XC1/A0
+
+ CB0
+XC1/B0
+
+ CA1
+XC1/A1
+
+ CB1
+XC1/B1
+
+ CA2
+XC1/A2
+
+ CB2
+XC1/B2
+

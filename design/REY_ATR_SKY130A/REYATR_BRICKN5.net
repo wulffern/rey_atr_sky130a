@@ -1,0 +1,54 @@
+ Netlist File
+ REYATR_BRICKN5
+ D0
+XA2/D
+
+ G0
+XA2/G
+
+ S0
+XA2/S
+
+ B
+XA2/B
+XA3/B
+XA4/B
+XA5/B
+XA6/B
+
+ D1
+XA3/D
+
+ G1
+XA3/G
+
+ S1
+XA3/S
+
+ D2
+XA4/D
+
+ G2
+XA4/G
+
+ S2
+XA4/S
+
+ D3
+XA5/D
+
+ G3
+XA5/G
+
+ S3
+XA5/S
+
+ D4
+XA6/D
+
+ G4
+XA6/G
+
+ S4
+XA6/S
+

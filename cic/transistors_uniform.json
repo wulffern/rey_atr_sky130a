@@ -21419,6 +21419,2006 @@
         "xb4 NCH_11CTAPTOP",
         ".ends"
       ]
+    },
+    {
+      "name": "PCH_2CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_2CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_3CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_3CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_4CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_4CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_5CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_5CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_6CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_6CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_7CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_7CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_8CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_8CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_9CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_9CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_10CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_10CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_11CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "PCH_11CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "NTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "NTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "PDIFF",
+            [
+              "self"
+            ],
+            [
+              "NWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_2CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_2CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_3CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_3CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_4CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_4CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_5CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_5CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_6CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_6CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_7CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_7CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_8CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_8CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_9CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_9CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_10CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_10CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_11CTAPBOTS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "M1",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "----------------------------"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxx-----",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "NCH_11CTAPTOPS",
+      "class": "cIcCore::PatternTile",
+      "abstract": 0,
+      "yoffset": -0.5,
+      "xoffset": -1.5,
+      "widthoffset": -2,
+      "fillCoordinatesFromStrings": [
+        [
+          "PTAP",
+          "----------------------------",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "M1",
+          "----------------------------",
+          "xxxxxxxxxxxxxxBxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "xxx----------------------xxx",
+          "xxx----------------------xxx"
+        ],
+        [
+          "PTAPC",
+          "----------------------------",
+          "----------------------------",
+          "----xxxxxxxxxxxxxxxxxxxx----",
+          "----------------------------",
+          "----------------------------",
+          "----------------------------"
+        ]
+      ],
+      "beforePlace": {
+        "addEnclosuresByRectangle": [
+          [
+            "NDIFF",
+            [
+              "self"
+            ],
+            [
+              "PWT"
+            ]
+          ]
+        ]
+      }
     }
   ]
 }
