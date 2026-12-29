@@ -41,6 +41,18 @@ identically apart from the timestamp.
 To build a cell on the grid, set `place = {"grid": 8}` in its cicpy
 sidecar. See "The brick grid" in `cicpy/docs/agent_layout.md`.
 
+## Standing beside rey_tr
+
+The guard ring of a column is 0.96 um wide and centred on its edge, in
+this library and in `rey_tr`. The contacts in it are on every second
+0.4 um row, 0.8 um apart, which is the distance between two gates in
+`rey_tr`. So a column of logic can stand on the guard ring of a column
+of transistors, as two transistor columns do.
+
+The rows have to agree too. With the ordinary tap (2.4 um) the logic
+starts at the bottom of the column. The short tap (2.0 um) is half a
+step, so there the logic starts 0.4 um higher.
+
 ## The brick regression cells
 
 `ip.py` also builds nine cells whose only purpose is to hold the grid

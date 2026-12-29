@@ -843,7 +843,6 @@ HRES_V_MULT = 0.9               # 0.40 x 0.9  = 0.360, the old stripe pitch
 #- and those are the caps' job, not every row's.
 HROW_ROWS = 11                  # BULK_WALL_ROWS: the device's row count
 HROW_LINE_ROWS = (1, 3, 5, 7, 9)
-HROW_PTAPC_ROWS = (3, 7)        # the device's own contact rows
 #- Four poly lines to a row; the middle two are the resistor, the outer
 #- two are dummies. Two in series is the smallest unit with no net
 #- current direction along the poly, and a dummy each side gives both
@@ -1105,6 +1104,12 @@ def _unit_frame_geometry():
 #- the wall inherits the overhang by construction rather than by being
 #- told what it should be.
 BULK_WALL_ROWS = 11             # BULKN's row count, one device row tall
+#- The rows of a device that have a contact in the guard ring: every
+#- second one, so 0.8 um apart. That is the distance between two gates
+#- in rey_tr, whose cells have their ring contacts there too. Two
+#- subcells may only share a contact that is the same in both, so a
+#- logic column can stand on the guard ring of a transistor column.
+RING_CONTACT_ROWS = (3, 5, 7)
 #- 11C, because 11C is 8.000 um -- the frame has to be exactly as wide
 #- as the device column it abuts, and 11 is the contact count that puts
 #- a device on the placement unit.
@@ -1133,7 +1138,8 @@ def build_bulk_wall(name, c):
     #- PTAPC where BULKN puts it: column 1 and its mirror, on the rows
     #- that carry contacts rather than every row
     con = "-x" + "-" * (BASE_WIDTH - 4) + "x-"
-    ptapc = [con if 3 <= r <= 7 else blank for r in range(BULK_WALL_ROWS)]
+    ptapc = [con if r in RING_CONTACT_ROWS else blank
+             for r in range(BULK_WALL_ROWS)]
 
     layers = [
         expand_layer(["PTAP"]  + [edge] * BULK_WALL_ROWS, c, c),
@@ -1382,15 +1388,13 @@ def _build_hrow_unified(name):
         #- the seam, or an abutted column would have a broken guard
         ptap.append("".join(ring(blank())))
         #- The device's contact rows, verbatim: columns 1 and W-2 on
-        #- rows 3..7. On this grid that is x -0.160..0.160, y
-        #- 1.000..3.000 -- identical to REYATR_NCH_11C5F0's, so an
+        #- RING_CONTACT_ROWS -- identical to REYATR_NCH_11C5F0's, so an
         #- abutted device's contact and this one COINCIDE rather than
         #- partially overlap, which is the only way the rule allows two
         #- subcells to share a contact column.
-        lo, hi = HROW_PTAPC_ROWS
         ptapc.append("".join(
             [("x" if c in (1, W - 2) else "-") for c in range(W)]
-            if lo <= r <= hi else blank()))
+            if r in RING_CONTACT_ROWS else blank()))
         pr, cp, dm = blank(), blank(), blank()
         mr = ring(blank())
         if r in active:

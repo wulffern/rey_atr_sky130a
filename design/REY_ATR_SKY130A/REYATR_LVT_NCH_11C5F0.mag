@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1786140000
+timestamp 1798498800
 << checkpaint >>
 rect 0 0 1600 800
 << pdiff >>
@@ -119,12 +119,8 @@ rect 1387 480 1429 500
 << ptapc >>
 rect -32 200 32 280
 rect 1568 200 1632 280
-rect -32 280 32 360
-rect 1568 280 1632 360
 rect -32 360 32 440
 rect 1568 360 1632 440
-rect -32 440 32 520
-rect 1568 440 1632 520
 rect -32 520 32 600
 rect 1568 520 1632 600
 << ndcontact >>
